@@ -5,7 +5,9 @@
     "site_url": "https://kayakcbun.github.io/ai-daily-feed/",
     "feed_url": "https://kayakcbun.github.io/ai-daily-feed/feed.xml",
     "language": "zh-CN",
-    "retention_days": 60
+    "retention_days": 60,
+    "max_feed_items": 150,
+    "max_index_items": 100
   },
   "sources": [
     {

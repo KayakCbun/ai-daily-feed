@@ -628,12 +628,16 @@ def main() -> int:
     cfg = json.loads(SOURCES_PATH.read_text(encoding="utf-8"))
     feed_cfg = cfg["feed"]
     retention_days = int(feed_cfg.get("retention_days", 60))
+    max_feed_items = int(feed_cfg.get("max_feed_items", 150))
+    max_index_items = int(feed_cfg.get("max_index_items", 100))
 
     articles = load_articles(retention_days)
+    feed_articles = articles[:max_feed_items]
+    index_articles = articles[:max_index_items]
     DOCS_DIR.mkdir(parents=True, exist_ok=True)
     (DOCS_DIR / ".nojekyll").write_text("", encoding="utf-8")
-    (DOCS_DIR / "feed.xml").write_text(build_rss(feed_cfg, articles), encoding="utf-8")
-    (DOCS_DIR / "index.html").write_text(build_index_html(feed_cfg, articles), encoding="utf-8")
+    (DOCS_DIR / "feed.xml").write_text(build_rss(feed_cfg, feed_articles), encoding="utf-8")
+    (DOCS_DIR / "index.html").write_text(build_index_html(feed_cfg, index_articles), encoding="utf-8")
 
     seen_added = update_seen(articles, mark_candidates=args.mark_candidates_seen)
     print(

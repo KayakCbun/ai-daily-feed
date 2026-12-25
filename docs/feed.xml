@@ -9,7 +9,7 @@
     <atom:link href="https://kayakcbun.github.io/ai-daily-feed/feed.xml" rel="self" type="application/rss+xml" />
     <description>每天精选并高质量翻译顶级 AI 厂商、Agent Harness 工程、AI 应用实践、开源生态与独立研究者的深度文章。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Fri, 25 Dec 2026 08:51:50 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 25 Dec 2026 09:17:00 +0000</lastBuildDate>
     <item>
       <title>为 Coding Agent 而生的图形库：Vercel 开源 WebGPU 库 vgpu 背后的 Agent-First 设计哲学</title>
       <link>https://vercel.com/blog/building-vgpu-a-webgpu-library-designed-by-and-for-agents</link>
