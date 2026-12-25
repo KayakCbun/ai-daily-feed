@@ -36,7 +36,7 @@ USER_AGENT = (
     "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
     "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
 )
-FXEMBED_SEM = threading.Semaphore(2)
+FXEMBED_SEM = threading.Semaphore(1)
 
 
 def normalize_url(url: str) -> str:
@@ -365,7 +365,10 @@ def fetch_source(source: dict[str, Any]) -> tuple[dict[str, Any], list[dict[str,
             handle = source["handle"]
             api_url = f"https://api.fxtwitter.com/2/profile/{urllib.parse.quote(handle)}/statuses?count=12"
             with FXEMBED_SEM:
-                raw = http_get(api_url, timeout=12, retries=3)
+                try:
+                    raw = http_get(api_url, timeout=12, retries=2)
+                finally:
+                    time.sleep(0.8)
             items = parse_x_fxembed(raw, source)
         elif src_type == "html_links":
             raw = http_get(source["url"])
