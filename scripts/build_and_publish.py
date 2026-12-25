@@ -11,6 +11,7 @@ import argparse
 import email.utils
 import html
 import json
+import os
 import re
 import subprocess
 import sys
@@ -588,9 +589,21 @@ def git_push(message: str) -> None:
         print("No git changes to commit.")
         return
     run_git("commit", "-m", message)
+    env_proxy = (
+        os.environ.get("https_proxy")
+        or os.environ.get("HTTPS_PROXY")
+        or os.environ.get("http_proxy")
+        or os.environ.get("HTTP_PROXY")
+        or ""
+    )
+    push_variants = []
+    if env_proxy:
+        push_variants.append(["-c", f"http.proxy={env_proxy}", "-c", f"https.proxy={env_proxy}", "push", "origin", "main"])
+    push_variants.append(["-c", "http.proxy=", "-c", "https.proxy=", "push", "origin", "main"])
     last_err = ""
     for attempt in range(3):
-        push = run_git("push", "origin", "main", check=False)
+        cmd = push_variants[min(attempt, len(push_variants) - 1)]
+        push = run_git(*cmd, check=False)
         if push.returncode == 0:
             print(f"Pushed to GitHub: {message}")
             return
