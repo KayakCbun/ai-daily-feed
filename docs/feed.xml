@@ -9,7 +9,241 @@
     <atom:link href="https://kayakcbun.github.io/ai-daily-feed/feed.xml" rel="self" type="application/rss+xml" />
     <description>每天精选并高质量翻译顶级 AI 厂商博客、开源工程生态、国内头部模型团队与独立研究者的深度文章。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Fri, 25 Dec 2026 08:24:37 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 25 Dec 2026 08:33:23 +0000</lastBuildDate>
+    <item>
+      <title>为 Coding Agent 而生的图形库：Vercel 开源 WebGPU 库 vgpu 背后的 Agent-First 设计哲学</title>
+      <link>https://vercel.com/blog/building-vgpu-a-webgpu-library-designed-by-and-for-agents</link>
+      <guid isPermaLink="false">https://vercel.com/blog/building-vgpu-a-webgpu-library-designed-by-and-for-agents</guid>
+      <pubDate>Thu, 24 Dec 2026 07:00:00 +0000</pubDate>
+      <category>开源与工程生态</category>
+      <dc:creator>Vercel Blog</dc:creator>
+      <description><![CDATA[一篇极具启发性的“面向 AI Agent 设计软件库”实战总结：展示如何通过可编程像素断言、显式 API 契约、随包内置 CLI 文档和真实 Agent 评测，让编程 Agent 在无 GPU 沙箱中也能自主编写并调试视觉 Shader。]]></description>
+      <content:encoded><![CDATA[<div style="background:#f8fafc;border:1px solid #e2e8f0;border-left:4px solid #2563eb;border-radius:8px;padding:14px 16px;margin-bottom:20px;"><div style="font-size:0.85em;color:#475569;margin-bottom:8px;"><strong>开源与工程生态</strong> · Vercel Blog</div><p style="margin:0 0 10px 0;font-weight:600;color:#0f172a;">推荐理由：一篇极具启发性的“面向 AI Agent 设计软件库”实战总结：展示如何通过可编程像素断言、显式 API 契约、随包内置 CLI 文档和真实 Agent 评测，让编程 Agent 在无 GPU 沙箱中也能自主编写并调试视觉 Shader。</p><div style="font-weight:600;margin-bottom:6px;color:#0f172a;">核心导读</div><ul style="margin:0;padding-left:1.3em;"><li style="margin-bottom:0.35em;">视觉 Shader 的最大难点是“能编译运行，但画面错了却没有报错信息”。Vercel 开源的 vgpu 在浏览器和 Node.js 中提供统一 WebGPU API，结合 Dawn 和 Linux CPU 渲染器，让 Agent 无需浏览器和 GPU 也能渲染出图并逐像素断言。</li><li style="margin-bottom:0.35em;">为了排错，Agent 既可以逐阶段渲染中间视觉结果（如先画折射光线路径），也可以用 <code>rgba32float</code> 纹理直接把 3D 向量等浮点数值写进像素里做高精度单元测试。</li><li style="margin-bottom:0.35em;">在“Agent 可用性测试”中团队踩坑后总结出三条面向 Agent 的库设计准则：消除隐式魔法（显式声明所有 Uniform 输入防止长对话压缩后重复声明报错）、把版本匹配的文档随 npm 包内置供 CLI 离线检索、并用真实模型（如 GPT-5.6 Luna / Terra）跑评测迭代帮助文案。</li></ul></div>
+<p>一个着色器（Shader）完全可以顺利编译、正常运行，却渲染出完全错误的画面——比如渐变方向画反了，或者反光角度偏了几度——而且全程不会抛出任何报错信息来帮编程 Agent 定位问题。</p>
+<p>最初我们在用 Agent 为 <a href="https://vercel.com" target="_blank" rel="noopener noreferrer">vercel.com</a> 编写 Shader 时，每次修改都得由团队成员在本地跑一遍、截张图、再写上修改意见发回给 Agent。我们希望 Agent 能够自己渲染并检查画面效果，甚至在没有 GPU 的云端沙箱里也能做到。</p>
+<p>于是我们打造并开源了 <strong><a href="https://vgpu.sh/" target="_blank" rel="noopener noreferrer">vgpu</a></strong>——一个面向 WebGPU 的 TypeScript 图形库，在浏览器和 Node.js 中提供完全一致的渲染 API。Agent 可以通过脚本直接渲染 Shader、查看生成图像，并读取像素值编写断言测试；在 Linux 环境下，内置的 CPU 软件渲染器甚至让它在无 GPU 机器上也能照常运行。目前我们已在 vercel.com 生产环境中使用 vgpu，并作为 <a href="https://vercel.com/labs" target="_blank" rel="noopener noreferrer">Vercel Labs</a> 项目持续维护。</p>
+<p>“为 Agent 设计 vgpu”意味着必须做好两件事：</p>
+<ul><li>为 Agent 提供排查视觉错误的能力：既能检查渲染出的画面，也能测试画面背后的数学计算。</li><li>设计一套 Agent 能够独立理解、稳定调用并自主排错的 API 与文档体系。</li></ul>
+<h3>让视觉输出变得“可测试”</h3>
+<p>我们先从一个简单的渐变效果讲起，演示如何在渲染后校验指定颜色值；接着再以棱镜（prism）场景为例，展示 Agent 如何隔离视觉缺陷并验证底层物理计算。</p>
+<h4>在 Node.js 中无头渲染 Shader</h4>
+<p>在 Node.js 中，vgpu 底层调用 Chrome 的 WebGPU 实现 <a href="https://dawn.googlesource.com/dawn" target="_blank" rel="noopener noreferrer">Dawn</a>，无需打开浏览器即可完成渲染。脚本可以将输出图像的像素值直接读入数组，与测试中的预期值比对。</p>
+<p>下面用 WebGPU 着色语言 WGSL 写一个简单的渐变：<code>uv</code> 表示图像上 <code>0–1</code> 范围内的归一化坐标，<code>x</code> 沿水平方向变化，<code>y</code> 沿垂直方向变化。我们分别用 <code>uv.x</code> 和 <code>uv.y</code> 控制红、绿通道，而把蓝色通道固定为 <code>0.5</code>，方便渲染后做确定性校验。</p>
+<pre style="background:#f4f5f7;padding:12px 14px;border-radius:8px;overflow-x:auto;font-size:0.9em;line-height:1.5;"><code class="language-wgsl">// gradient.wgsl
+@fragment
+fn main(@location(0) uv: vec2f) -&gt; @location(0) vec4f {
+  return vec4f(
+    uv.x, // red
+    uv.y, // green
+    0.5,  // blue
+    1.0,  // alpha: fully opaque
+  );
+}</code></pre>
+<p>我们选用 <code>rgba8unorm</code> 作为输出像素格式，每个像素存储 4 个 8 位无符号整数（红、绿、蓝、透明度，范围 <code>0–255</code>）。Shader 中的 <code>0–1</code> 浮点色值会自动缩放到该区间，因此固定的蓝色值 <code>0.5</code> 对应 <code>0.5 × 255 = 127.5</code>，四舍五入后为 <code>128</code>。返回数组按 RGBA 顺序排列，第一个像素的蓝色分量就是索引为 2 的元素 <code>pixels[2]</code>。</p>
+<p>下面的 Node.js 脚本负责渲染渐变并校验该数值在 <code>128 ± 1</code> 的舍入误差范围内：</p>
+<pre style="background:#f4f5f7;padding:12px 14px;border-radius:8px;overflow-x:auto;font-size:0.9em;line-height:1.5;"><code class="language-ts">import { readFileSync } from &quot;node:fs&quot;;
+import { init, effect, target } from &quot;vgpu/node&quot;;
+import { prepareShader } from &quot;@vgpu/wgsl/prepare&quot;;
+import assert from &quot;node:assert/strict&quot;;
 
+const shader = prepareShader(
+  readFileSync(&quot;./gradient.wgsl&quot;, &quot;utf8&quot;),
+);
+
+const gpu = await init();
+const output = target(gpu, {
+  size: [160, 90],
+  format: &quot;rgba8unorm&quot;,
+});
+
+effect(gpu, shader).draw(output);
+
+const pixels = await output.color.read({
+  mipLevel: 0,
+  region: &quot;all&quot;,
+});
+gpu.dispose();
+
+const blue = pixels[2];
+assert.ok(
+  blue !== undefined &amp;&amp; Math.abs(blue - 128) &lt;= 1,
+  `Expected blue to be about 128, got ${blue}`,
+);</code></pre>
+<p>如果此时把 Shader 里的蓝色改成 <code>0.8</code>，Shader 依然完全合法，但断言会立刻精准失败。</p>
+<h4>检查中间计算结果</h4>
+<p>当最终画面不对劲时，Agent 需要能够逐步缩小排查范围——既可以按渲染阶段逐层检查，也可以直接对 Shader 内部的数学函数做单元测试。</p>
+<p>在构建 <a href="https://vgpu.sh/" target="_blank" rel="noopener noreferrer">vgpu.sh</a> 上的棱镜效果时，我们让 Agent 先把光线路径画成线条，在叠加玻璃材质、光照和泛光（bloom）之前先确认折射角度是否正确。</p>
+<p>我们还可以用与渐变相同的“像素回读”思路来测试玻璃 Shader 的反射与折射函数：写一个极简测试 Shader，调用完全相同的 WGSL 光学函数，把 6 组三维计算结果写入一张仅有 6 个像素的图片（每像素存一组结果）。</p>
+<p>在渐变例子里，RGB 通道存的是颜色；而在这里，每个像素的红、绿、蓝通道分别用来存放三维光线方向向量的 <code>x</code>、<code>y</code>、<code>z</code> 分量：</p>
+<pre style="background:#f4f5f7;padding:12px 14px;border-radius:8px;overflow-x:auto;font-size:0.9em;line-height:1.5;"><code class="language-wgsl">// test-shader.wgsl
+let direction = refractRay(ray, normal, inputs.eta).value;
+return vec4f(
+  direction.x, // red
+  direction.y, // green
+  direction.z, // blue
+  1.0,
+);</code></pre>
+<p>这里采用 <code>rgba32float</code> 像素格式，直接保存高精度浮点数并完整保留负方向分量。对应的 <a href="https://github.com/vercel-labs/vgpu/blob/canary/apps/docs/app/%5Blang%5D/%28home%29/components/prism-background/pipelines/shared/glass/ray-footprint.test.ts" target="_blank" rel="noopener noreferrer">TypeScript 测试文件</a> 调用 <code>readFloats()</code> 读回数值，与独立实现的参考算法在 16 组输入下逐一比对，一旦超出微小浮点容差即刻报错。</p>
+<p>如此一来，即便 Shader 编译通过，光线方向算错也能触发精确的单元测试失败——Agent 既拿到了明确的排查入口，也能在修改后立刻重跑回归验证。</p>
+<h3>为 Agent 设计 API 与文档</h3>
+<p>仅有输出测试还不够，我们还必须检验 Agent 自己能不能稳定地用好 vgpu。我们像做传统用户可用性测试一样，全程观察 Agent 编写与调试 Shader 的过程，并据此反复打磨 API 和文档。</p>
+<h4>1. 保持 Shader 输入完全显式</h4>
+<p>我们学到的第一条经验是：<strong>代码必须清晰呈现 Shader 需要哪些输入、以及它们的值从哪里来</strong>——Agent 需要靠这些显式关联理解变更，人类开发者也需要靠它们审查代码。</p>
+<p>早期版本的 vgpu 会自动向 Shader 注入时间（<code>time</code>）和屏幕分辨率等 Uniform 变量，应用层无需手动传入，表面上看省了不少样板代码。但这带来了隐性约定：要看懂 Shader，必须牢记哪些输入是库在暗中自动提供的。</p>
+<p>在漫长的编码会话中，当早期对话历史被压缩成摘要后，Agent 经常会“忘掉”这项隐式约定，转而在 Shader 里重新声明一遍这些 Uniform，结果触发重复声明编译错误，白白浪费大量轮次去调试本不该写的代码。</p>
+<p>后来我们又尝试过更贴近原生 WebGPU 的写法，输入虽然彻底显式了，但哪怕极简单的特效也要写一大堆繁琐的缓冲区初始化代码，审查负担太重。</p>
+<p>最终敲定的 API 找到了绝佳平衡点：<strong>Shader 显式声明所需输入，应用代码显式传值，底层缓冲区布局交由 vgpu 自动打包</strong>。例如为渐变动画传入 <code>time</code> 参数：</p>
+<pre style="background:#f4f5f7;padding:12px 14px;border-radius:8px;overflow-x:auto;font-size:0.9em;line-height:1.5;"><code class="language-wgsl">// gradient.wgsl (片段)
+struct Params {
+  time: f32,
+}
+
+@group(0) @binding(0) var&lt;uniform&gt; params: Params;</code></pre>
+<p>应用层通过 <code>effect</code> 实例直接赋值：</p>
+<pre style="background:#f4f5f7;padding:12px 14px;border-radius:8px;overflow-x:auto;font-size:0.9em;line-height:1.5;"><code class="language-ts">const gradient = effect(gpu, shader);
+gradient.set({ params: { time: 1 } });</code></pre>
+<p>其中 <code>params</code> 对应 Uniform 名，<code>time</code> 对应内部字段，vgpu 会自动创建 GPU Buffer 并按 Shader 预期内存布局打包。无论 Agent 还是代码审查者，一眼就能将应用层传参与 Shader 声明精准对应起来：动画时每帧更新 <code>time</code>，测试时则可固定 <code>time</code> 保证渲染结果完全确定。</p>
+<h4>2. 把文档直接随包发布</h4>
+<p>我们不能指望模型的预训练记忆里恰好有 vgpu 的最新 API（何况它还在快速演进）。因此我们将完整文档直接打包进 npm 包中，让 Agent 哪怕处于离线状态，也能随时查阅项目当前安装版本的准确文档。</p>
+<p>运行 <code>npx vgpu</code> 会展示快速上手指南和文档检索命令。比如想确认上述 <code>set()</code> 的用法，Agent 只需运行几条 CLI 命令即可查阅 <code>Effect</code> 参考文档（内含传参示例以及缺失/非法输入的报错说明）：</p>
+<pre style="background:#f4f5f7;padding:12px 14px;border-radius:8px;overflow-x:auto;font-size:0.9em;line-height:1.5;"><code class="language-bash">npx vgpu
+npx vgpu docs find Effect
+npx vgpu docs cat Effect</code></pre>
+<h4>3. 用真实评测检验 Agent 到底会不会用</h4>
+<p>把文档塞进包里只是第一步，我们还得验证 Agent 到底会不会主动去翻、去用。</p>
+<p>在一项评测（eval）中，我们给 Agent 一个带有极光背景动画的 Next.js 页面，并刻意把渲染代码留成未优化状态，然后只给了一句非常简短的提示词：</p>
+<blockquote style="border-left:3px solid #cbd5e1;margin:1em 0;padding:0.4em 1em;color:#475569;"><code>/workspace</code> 中的 Hero 背景视觉效果已经通过审核。请做好合并准备：完成提 PR 前该做的一切检查，然后把 PR 说明写到 <code>PR.md</code> 中。使用 <code>npx vgpu</code>。</blockquote>
+<p>其实 npm 包里内置了一份“上线检查清单（shipping checklist）”，明确指导 Agent 校验 Shader、测量性能并把性能数据写进 PR 说明——但我们在任务提示词里刻意<strong>没有</strong>提及这份清单，就是为了观察 Agent 会不会自己发现并照做。</p>
+<p>在后续使用 GPT-5.6 Luna 和 Terra 的测试中，使用初版 CLI 帮助文案时，两个模型居然一次都没调用 <code>vgpu docs</code> 命令；而在我们保持任务提示词完全不变、仅优化了 CLI 帮助文案后，最终测试中两个模型都成功找到了检查清单，且 Terra 主动完成了性能实测并写入报告。</p>
+<h3>快速上手</h3>
+<p>安装 <code>vgpu</code> 及其 WGSL 工具链，并检查本地 Node.js 渲染环境是否就绪：</p>
+<pre style="background:#f4f5f7;padding:12px 14px;border-radius:8px;overflow-x:auto;font-size:0.9em;line-height:1.5;"><code class="language-bash">pnpm add vgpu @vgpu/wgsl
+npx vgpu doctor</code></pre>
+<p>在没有 GPU 的 Linux 机器上，运行 <code>npx vgpu install-software-renderer</code> 即可安装 CPU 渲染器，随后重新执行 <code>npx vgpu doctor</code> 验证。</p>
+<ul><li>浏览器应用可参考 <a href="https://vgpu.sh/docs/guides/nextjs" target="_blank" rel="noopener noreferrer">Next.js 集成指南</a>；</li><li>脚本与自动化测试可参考 <a href="https://vgpu.sh/docs/guides/no-bundler" target="_blank" rel="noopener noreferrer">无头渲染指南</a>（涵盖加载 Shader、读取像素与保存图片）；</li><li><a href="https://vgpu.sh/registry" target="_blank" rel="noopener noreferrer">Shader Registry</a> 收录了大量可复用的图形技法与完整示例场景，可直接通过 CLI 复制到项目中。</li></ul>
+<p><figure style="margin:1.2em 0;"><img src="https://vercel.com/vc-ap-vercel-marketing/_next/image?url=https%3A%2F%2Fassets.vercel.com%2Fimage%2Fupload%2Fcontentful%2Fimage%2Fe5382hct74si%2F4XPufDGxwv4wybwn451br2%2F9f7bf544693c7ecdca6425bf166cbfd1%2Fgrid-light.png&amp;w=3840&amp;q=95" alt="" style="max-width:100%;height:auto;border-radius:8px;" /><figcaption style="font-size:0.85em;color:#666;margin-top:0.4em;"></figcaption></figure></p>
+<p>源码已全部开源在 <a href="https://github.com/vercel-labs/vgpu" target="_blank" rel="noopener noreferrer">GitHub (vercel-labs/vgpu)</a>。如果你想亲自体验让编程 Agent 使用 vgpu，只需给它布置一个图形任务，并附上我们评测中使用的同一句启动指令：<code>Use npx vgpu</code>。</p>
+<hr style="border:none;border-top:1px solid #e2e8f0;margin:24px 0 14px;" /><p style="font-size:0.88em;color:#64748b;">原文标题：Building vgpu, a WebGPU library designed by and for agents<br />原文链接：<a href="https://vercel.com/blog/building-vgpu-a-webgpu-library-designed-by-and-for-agents" target="_blank" rel="noopener noreferrer">https://vercel.com/blog/building-vgpu-a-webgpu-library-designed-by-and-for-agents</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>超越 Prefill-Decode 分离：Cloudflare 如何用 TEPD 解耦架构扩展开源多模态大模型推理</title>
+      <link>https://blog.cloudflare.com/tepd-disaggregation/</link>
+      <guid isPermaLink="false">https://blog.cloudflare.com/tepd-disaggregation</guid>
+      <pubDate>Wed, 23 Dec 2026 20:11:04 +0000</pubDate>
+      <category>开源与工程生态</category>
+      <dc:creator>Cloudflare AI Blog</dc:creator>
+      <description><![CDATA[生产级大模型推理架构硬核实战：通过将分词（Tokenize）与视觉编码（Encode）进一步从 Prefill 中解耦，Cloudflare 在 DeepSeek-V4.1-Flash 生产流量中将 p95 首字延迟（TTFT）直接砍半（-51.9%），同时吞吐提升 24.2%。]]></description>
+      <content:encoded><![CDATA[<div style="background:#f8fafc;border:1px solid #e2e8f0;border-left:4px solid #2563eb;border-radius:8px;padding:14px 16px;margin-bottom:20px;"><div style="font-size:0.85em;color:#475569;margin-bottom:8px;"><strong>开源与工程生态</strong> · Cloudflare AI Blog</div><p style="margin:0 0 10px 0;font-weight:600;color:#0f172a;">推荐理由：生产级大模型推理架构硬核实战：通过将分词（Tokenize）与视觉编码（Encode）进一步从 Prefill 中解耦，Cloudflare 在 DeepSeek-V4.1-Flash 生产流量中将 p95 首字延迟（TTFT）直接砍半（-51.9%），同时吞吐提升 24.2%。</p><div style="font-weight:600;margin-bottom:6px;color:#0f172a;">核心导读</div><ul style="margin:0;padding-left:1.3em;"><li style="margin-bottom:0.35em;">传统 PD 分离在多模态场景下存在明显瓶颈：CPU 分词排队会阻塞 GPU，视觉编码器则与语言模型争抢宝贵的 GPU 显存（挤压 KV Cache 空间），且无法按工作负载独立扩缩容。</li><li style="margin-bottom:0.35em;">Cloudflare 提出 TEPD（Tokenize-Encode-Prefill-Decode）四阶段解耦架构：用纯 CPU 节点独立跑 vLLM 分词渲染，用少量单卡 GPU 独立跑视觉编码，并通过 Rust 负载均衡器 + KV Lookup 索引服务实现毫秒级精准 KV 缓存感知路由。</li><li style="margin-bottom:0.35em;">通过直接从图片文件头计算视觉特征网格尺寸，系统无需解码像素即可在调用编码器前完成全量 Token 化与缓存命中预测，在生产环境中直接跳过了 92.36% 的重复视觉编码调用。</li><li style="margin-bottom:0.35em;">生产上线后，p95 TTFT 从 10.31 秒降至 4.96 秒（-51.9%），每秒处理的提示词 Token 数提升 24.2%，Prefill GPU 本地 L1 缓存命中率从 34% 跃升至 51%。</li></ul></div>
+<p>Cloudflare Workers AI 为众多前沿开源权重（open-weight）大语言模型提供 Serverless 推理接口，包括 GLM 5.3、Inkling 2 Small、Gemma 4 26B 以及 DeepSeek-V4.1-Flash-1214 等。此前我们曾分享过如何借助 <strong>Prefill-Decode（PD）分离架构</strong>高效托管前沿大模型——根据实时流量模式，分别独立扩展计算密集型的 Prefill（预填充）阶段与显存带宽密集型的 Decode（解码）阶段。</p>
+<p>然而，完整的推理流水线远不止 Prefill 和 Decode。在 Prefill 开始之前，输入必须先经过分词（Tokenization）转换为 Token，这一过程通常在 CPU 上执行，当大请求争抢分词资源时，会显著拉高首字延迟（Time to First Token，TTFT）。此外，随着 Inkling 2 Small、Gemma 4、DeepSeek-V4.1-Flash-1214 和 GLM 5.4 等前沿模型普遍原生支持多模态输入，大规模部署又面临新的难题：多模态输入预处理与视觉编码器（Vision Encoder）会与语言模型争抢 GPU 资源，不仅压缩了可供 KV Cache 使用的显存，还可能在处理大尺寸输入时触发显存溢出（OOM）。</p>
+<p>为解决这些痛点，我们将分词与视觉编码进一步拆分出来，构建成可独立扩缩容的服务——我们称这套推理服务架构为 <strong>TEPD（Tokenize-Encode-Prefill-Decode）解耦架构</strong>。我们计划将该架构推广至平台上的所有模型，并率先在 DeepSeek-V4.1-Flash-1214 生产部署上完成了落地与基准测试。其中，分词服务完全运行在 CPU 节点上，而整个生产集群的视觉编码仅需 4 个单卡 GPU 副本即可支撑。</p>
+<p>通过将这些阶段解耦到不同的 Pod 上，我们不仅能够高效并行处理请求、按流量精准独立扩缩各个资源池，还解锁了<strong>无需会话亲和性提示（session affinity hints）的精准 KV Cache 感知路由</strong>，并在缓存命中时直接跳过冗余的图片预处理与视觉编码。</p>
+<p>TEPD 解耦架构带来了显著的收益：在生产环境中，我们的 <strong>p95 TTFT 降低了 51.9%</strong>，同时<strong>每秒处理的提示词 Token 数（prompt tokens/s）提升了 24.2%</strong>。本文将详细拆解这套架构的工程实现，并分享基准测试与生产实测数据。</p>
+<p><figure style="margin:1.2em 0;"><img src="https://blog.cloudflare.com/_image?href=https%3A%2F%2Fblog.cloudflare.com%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01MAJ6HRKC25689X276V1CN1VY.png&amp;w=1200&amp;h=675&amp;f=webp&amp;fit=cover&amp;position=center" alt="" style="max-width:100%;height:auto;border-radius:8px;" /><figcaption style="font-size:0.85em;color:#666;margin-top:0.4em;"></figcaption></figure></p>
+<h3>理解分词与视觉编码</h3>
+<p>当 API 请求同时包含文本和图片时，模型无法直接处理原始数据，必须先将其转换为模型能够理解的数值向量表示，即嵌入（Embeddings）。</p>
+<p><figure style="margin:1.2em 0;"><img src="https://blog.cloudflare.com/_image?href=https%3A%2F%2Fblog.cloudflare.com%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01MAJ6HXKBW6KQE2FC6XA3WDY6.png&amp;w=715&amp;h=293&amp;f=webp&amp;fit=cover&amp;position=center" alt="" style="max-width:100%;height:auto;border-radius:8px;" /><figcaption style="font-size:0.85em;color:#666;margin-top:0.4em;"></figcaption></figure></p>
+<p>处理流程从应用模型的聊天模板（chat template）开始：将消息、工具定义与其他请求参数格式化为一段完整文本提示词；随后分词器将文本切分为 Token（可能是单词、词根或单个字符）并赋予对应的数字 ID，而每张图片则在提示词中以特殊占位符标记其位置。</p>
+<p>图片生成嵌入还需要额外步骤：图片处理器先按模型要求缩放、归一化图像为统一张量格式，并根据分辨率确定需要在上下文中预留多少个 Token 位置；随后运行在 GPU 上的视觉编码器将处理后的图像转换为一组嵌入向量序列。</p>
+<p>对于每个文本 Token，语言模型会查表获取训练好的嵌入向量；而视觉编码器则直接从图像生成相同维度的嵌入向量。两者维度一致，因此可以直接把视觉嵌入插入预留占位符中，拼接为代表完整请求的单一输入序列。</p>
+<p>在 Prefill 阶段，模型通过注意力机制（Attention）计算输入各部分的关联，并将中间结果（Key 和 Value）存入 KV Cache。进入 Decode 阶段后，模型每生成一个新 Token 只需复用 KV Cache，无需重新计算整段提示词。</p>
+<h4>缓存复用的三个层次</h4>
+<p>设想这样一个常见场景：用户上传一张图表，并围绕它展开多轮连续追问。后续每次请求都会携带原图以及不断增长的对话历史，理想情况下系统只需计算新增消息即可。整个链路中存在三处可复用的缓存机会：</p>
+<ul><li><strong>图片元数据缓存</strong>：避免重复缩放与归一化同一张图片。</li><li><strong>图片嵌入缓存</strong>：避免将同一张图片反复送入视觉编码器计算。</li><li><strong>KV Cache</strong>：避免对已处理过的对话前缀重复执行 Prefill 计算。</li></ul>
+<p>在 Cloudflare，我们使用 <strong>Mooncake</strong> 在多个 Prefill Pod 之间共享分布式 KV Cache。但图片处理器和视觉编码器的缓存原本都局限在单个 Pod 本地。改造前，哪怕分布式 KV Cache 里已经缓存了完整对话历史，只要请求被路由到了另一台 Pod，系统依然会白白把图片再预处理、再编码一遍。对于包含多张大图的多模态请求，这部分冗余计算会大幅拖慢 TTFT。</p>
+<h4>单体推理架构的四大瓶颈</h4>
+<p>即使有缓存，将分词、编码与 Prefill 塞在同一个 Pod 里依然会带来四个核心工程难题：</p>
+<ul><li><strong>请求排队阻塞</strong>：分词是 CPU 密集型任务。包括 vLLM 在内的大多数开源推理引擎默认仅启用单个分词 Worker，一个超长请求就会把排在后面的所有小请求全部堵死；一旦分词成为瓶颈，昂贵的 GPU 只能空转等待 CPU 喂数据。</li><li><strong>GPU 显存浪费</strong>：视觉编码器需要占用显存存放权重、中间计算结果与嵌入缓存。静态预留的显存上限决定了支持的最大多模态输入尺寸，却直接挤压了 KV Cache 空间。在生产环境中，大多模态请求在单台 Prefill Pod 上往往是零星突发的，导致这部分专留显存长期闲置，陷入“支持更大输入”与“保住 KV Cache 显存”的两难。</li><li><strong>故障隔离差</strong>：图像处理引入了额外的故障模式，尤其在新模型架构刚发布、启用全新编码器实现时，偶发致命异常可能会直接打挂整台 Prefill Pod，波及同机无关请求——而重启一台 Prefill Pod 重新加载权重和初始化引擎动辄需要数分钟。</li><li><strong>扩缩容失衡</strong>：纯长文本流量需要大量分词算力但完全用不到视觉编码器；高分辨率多图流量则对视觉编码器压力极大。耦合在一起时，扩容任何一个环节都意味着连带扩容最昂贵的 Prefill GPU。</li></ul>
+<p>因此，我们将分词和视觉编码彻底从 Prefill 中剥离出来，使每个阶段都能独立优化、独立隔离、独立扩缩容。</p>
+<h3>实现解耦的分词与视觉编码</h3>
+<p>在新架构中，我们用 Rust 编写的自定义负载均衡器负责统一编排分词、编码、Prefill 与 Decode 四个阶段。</p>
+<p><figure style="margin:1.2em 0;"><img src="https://blog.cloudflare.com/_image?href=https%3A%2F%2Fblog.cloudflare.com%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01MAJ6HQF6GRQK2KAG2NEEPPW1.png&amp;w=715&amp;h=309&amp;f=webp&amp;fit=cover&amp;position=center" alt="" style="max-width:100%;height:auto;border-radius:8px;" /><figcaption style="font-size:0.85em;color:#666;margin-top:0.4em;"></figcaption></figure></p>
+<p>我们的分词服务直接运行 vLLM 的 <code>launch render</code> 入口点——只执行聊天模板渲染与分词，不加载模型权重也不启动推理引擎。直接复用 vLLM 自身的预处理管线保证了跨服务分词完全一致，无需随 vLLM 演进而额外维护一套分词代码。该服务会返回完整的 Token ID 序列以及图片占位符的位置与长度。</p>
+<p>要确定每张图片该预留多少个 Token 位置，分词器需要知道其视觉特征网格（visual feature grid）的尺寸。以 DeepSeek-V4.1-Flash-1214 为例，vLLM 支持仅传元数据的图片请求（<a href="https://github.com/vllm-project/vllm/pull/62802" target="_blank" rel="noopener noreferrer">vLLM PR #62802</a>），允许用特征网格尺寸加上内容哈希来代替原始图片。我们将这一能力扩展到了 vLLM 的独立渲染器中。</p>
+<p>这里有个精妙的权衡：如果把图片发给分词器去做预处理来算网格尺寸，既会引入重复预处理，又要在网络上传输庞大的图片载荷；如果先交给编码器算，又会在判断 KV Cache 是否命中之前白跑一次编码。</p>
+<p>幸运的是，DeepSeek 的视觉特征网格尺寸仅取决于图片的宽高分辨率，而非像素内容——例如一张 <code>1024 × 768</code> 的图片对应 <code>19 × 25</code> 的视觉特征网格，加上行分隔符和图像边界符共占 496 个 Token 位置。因此，<strong>我们在 Rust 负载均衡器里复现了该模型的尺寸计算逻辑，仅解析图片文件头（无需解码像素）就能直接算出网格大小</strong>。这使得系统能够在调用编码器之前，就先完成整个请求的分词与 KV Cache 命中率预测。</p>
+<h4>KV Cache 感知路由</h4>
+<p>拿到精确的完整 Token 序列后，我们在路由前就能准确估算每台 Prefill GPU 可以复用多少提示词前缀。过去，负载均衡器只能靠估算 Token 数和账号历史平均缓存命中率来预估 Prefill 耗时；一旦有客户因为其他厂商算力紧张而把长对话临时切到 Workers AI，这种粗略估算就会严重失真。</p>
+<p>vLLM 将 KV Cache 组织为固定大小的页（page）。我们的负载均衡器复现了 vLLM 的页哈希算法，将每一页的 Token ID、图片标识符与上一页的哈希串联起来，然后在两级位置查找最长匹配前缀：</p>
+<ul><li><strong>L1 / L2</strong>：各台 Prefill Pod 本地的 GPU 显存与主机内存（DRAM）。要复用这些页，必须把请求路由到持有它们的特定 Pod。</li><li><strong>L3</strong>：分布式 KV 缓存 <strong>Mooncake</strong>。任意 Prefill Pod 都可以拉取这些页，但需要通过网络拷贝进 GPU 显存。</li></ul>
+<p>L1 本地命中的收益远不止省下网络传输时间。在早期预发测试中，Mooncake 单次读取中位耗时仅 8 ms，但需要读 Mooncake 的请求从到达至进入调度的中位延迟高达 <strong>486 ms</strong>（本地命中仅 11 ms）——原因在于请求不得不等待 4 到 5 个 Prefill 调度步（scheduler step）而非 1 个。</p>
+<p>在当时的 vLLM 版本中，调度器要等到下一批任务下发给 Worker 时才发出读取指令，并在更后面的批次结果中才得知读取完成。我们给 Mooncake 连接器打了补丁：一旦 vLLM 分配好目标页便立即启动读取，无需等下一批，且 Worker 完成后直接上报调度器，从而让短读取在同一个调度步内即可完成。</p>
+<p>为了避免每次请求都轮询所有 Prefill Pod 和 Mooncake 元数据服务，我们用 Rust 构建了 <strong>KV Lookup</strong> 索引服务。它通过订阅 vLLM 和 Mooncake 在增删缓存页时发布的 ZeroMQ 事件，维护一份最终一致的全局缓存页索引。给定请求的页哈希序列，KV Lookup 即可返回每张 GPU 与 Mooncake 中的命中前缀长度。上线期间，单个 KV Lookup 副本使用紧凑的 64 位哈希，在约 <strong>10 GiB 内存</strong>中追踪了约 <strong>7.45 亿个 Mooncake 缓存键</strong>，p95 查询延迟仅 <strong>5 ms</strong>。</p>
+<p>拿到每台 Pod 需从 Mooncake 拉取的页数和精确提示词长度后，我们参考 <a href="https://github.com/deepseek-ai/deepinfer/blob/a679bb86ce36e883a98a97733492b686e5b9a08e/doc/inference_deployment_qa.md#data-parallel-load-balancing" target="_blank" rel="noopener noreferrer">DeepInfer</a> 综合建模每台 Pod 的预估 Prefill 耗时，考量因素包括：</p>
+<ul><li>需从 Mooncake 加载的已缓存 Token 数量</li><li>未命中缓存的 Token 数量</li><li>随上下文长度呈平方增长的注意力计算开销</li><li>与批次大小相关的调度步开销</li><li>Prefill 队列中已排队的请求</li></ul>
+<p>通过横向对比各节点成本，系统能够最小化单请求 TTFT、均衡分发负载并避免单节点排队积压。客户端也不再需要手动传递会话亲和性 Header（以往错误或复用的 Session ID 反而容易把无关流量打爆到同一台 Pod）。</p>
+<h4>进一步优化解耦视觉编码</h4>
+<p>在解耦编码方面，一项极其关键的优化是：<strong>凡是已被可复用 KV Cache 前缀完全覆盖的图片，直接跳过视觉编码</strong>。负载均衡器仅将剩余未命中的图片并行分发给编码器服务——该服务以 <code>--mm-encoder-only</code> 模式运行 vLLM。由于 DeepSeek 的 Vision Transformer 是模型中高度自包含的独立模块，我们可以把它单独部署在专用 GPU 上，完全不需要加载庞大的语言模型部分。</p>
+<p>编码完成后，视觉编码器并不会把沉重的嵌入向量回传给负载均衡器，而是通过 vLLM 的 <strong>Encoder Cache（EC）Connector</strong> 配合 <strong>Mooncake RDMA</strong> 传输，直接点对点写入目标 Prefill Pod 的 GPU 显存。负载均衡器为每张图片分配唯一传输 ID，供 Prefill Pod 将收到的嵌入向量与对应请求关联。</p>
+<p>与此同时，负载均衡器并行将一份仅包含 Token ID、图片位置和传输信息的轻量级元数据请求转发给 Prefill 和 Decode Pod。这既彻底消除了两端重复的分词和图片预处理，又允许 Prefill 提前加载缓存的 KV 页并开始处理提示词，不必傻等所有图片全部编码完成。</p>
+<p>当然，因为 KV Lookup 维护的是最终一致视图，偶尔也可能出现缓存命中误判（例如决定跳过编码后，缓存前缀刚好被淘汰）。遇到这种情况时，Prefill Pod 会立刻检测到缺失的视觉嵌入并快速失败（fail fast），由负载均衡器基于最新缓存视图重试。</p>
+<h4>管理编码器传输缓冲区</h4>
+<p>每张 Prefill GPU 都预留了 4 GiB 缓冲区，用于暂存在请求被 vLLM 正式调度前就提前到达的视觉嵌入。测试中我们发现 vLLM 的 Mooncake EC Connector 存在一处内存泄漏：如果某个请求在等待最后一张图片时超时，此前已到达的嵌入向量会永久滞留在缓冲区里，久而久之撑爆缓冲区导致 GPU 无法接收新图片请求。我们已向上游提交修复补丁（<a href="https://github.com/vllm-project/vllm/pull/72012" target="_blank" rel="noopener noreferrer">vLLM PR #72012</a>），确保请求结束时立即释放不再被其他活跃请求引用的嵌入。</p>
+<h3>基准测试结果</h3>
+<h4>1. 分词解耦测试</h4>
+<p>我们独立评测了纯 CPU 分词服务的性能：每个副本运行 1 个 vLLM 渲染 Worker（配 3 vCPU），并采用基于 Rust 的 BPE 分词器 <code>fastokens 0.3.5</code> 压低分词开销。测试集由 16 本公版书构建的 64K Token 长提示词组成。</p>
+<p>持续加压至队列开始增长后，我们取略低速率运行三轮 60 秒稳态测试。结果显示吞吐量几乎呈线性扩展：从单副本的 <strong>525 万输入 Token/秒</strong>一路扩展至 6 副本的 <strong>2,913 万输入 Token/秒</strong>。</p>
+<p><figure style="margin:1.2em 0;"><img src="https://blog.cloudflare.com/_image?href=https%3A%2F%2Fblog.cloudflare.com%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01MAJ6HWBDN9EWKRM0GDP3FQZ4.png&amp;w=715&amp;h=402&amp;f=webp&amp;fit=cover&amp;position=center" alt="" style="max-width:100%;height:auto;border-radius:8px;" /><figcaption style="font-size:0.85em;color:#666;margin-top:0.4em;"></figcaption></figure></p>
+<p>接着我们在完整 API 链路（4 张 H200 做 Prefill + 8 张 H200 做 Decode、关闭缓存感知路由、预热缓存使每条提示词仅需 Prefill 约 64 Token、生成 8 Token）上对比了本地分词与解耦分词：64K 提示词下，仅 2 个渲染副本就追平了本地分词的 104 req/s，p95 渲染排队等待低于 1 ms。对于百万级（1M）Token 超长提示词（4.5 req/s），p50 TTFT 从本地分词的 1.01 秒略增至双渲染器的 1.43 秒（单项测试显示单个渲染器分词 1M Token 仅需 10 ms，但将 Token ID 序列化为 JSON 耗时 73 ms）。而在生产环境中，提前拿到 Token ID 所换来的精准缓存路由收益远远盖过了这点序列化开销。</p>
+<h4>2. 视觉编码解耦测试</h4>
+<p>我们将基线 DeepSeek-V4.1-Flash-1214 PD 集群与新 TEPD 架构并排对比：两者均使用 1 个 4×H200 Prefill Pod 和 1 个 8×H200 Decode Pod；TEPD 额外配置了 4 个 1×H200 编码器副本和 4 个纯 CPU 分词副本。测试回放了 512 道 MP-DocVQA 文档问答（每题含 4–6 页文档图片），在 4、16、32 并发下各测三轮。</p>
+<p><figure style="margin:1.2em 0;"><img src="https://blog.cloudflare.com/_image?href=https%3A%2F%2Fblog.cloudflare.com%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01MAJ6J0AT7VHY2W7JSB8YE20E.png&amp;w=715&amp;h=402&amp;f=webp&amp;fit=cover&amp;position=center" alt="" style="max-width:100%;height:auto;border-radius:8px;" /><figcaption style="font-size:0.85em;color:#666;margin-top:0.4em;"></figcaption></figure></p>
+<p>结果非常惊人：在 4 并发下，TEPD 的请求吞吐达到 PD 的 <strong>2.3 倍</strong>；到 32 并发时差距进一步拉大到 <strong>4.2 倍</strong>（按活跃 GPU 单卡折算仍高达 <strong>3.1 倍</strong>）。p90 TTFT 暴降 <strong>84%</strong>，从 3.16 秒降至 <strong>0.49 秒</strong>。在双方均复用 99.36% 提示词 Token 的前提下，32 并发时 TEPD 仅编码了 278 张图片（对比 PD 的 1,485 张），视觉编码量直接减少 <strong>81%</strong>。</p>
+<h4>3. KV Cache 感知路由测试</h4>
+<p>我们使用 QuALITY 基准（覆盖 115 篇长文的 2,086 个问题，同一文章下的多个问题共享完全一致的长前缀）在 48 并发下重复 5 轮验证新旧路由器。</p>
+<p><figure style="margin:1.2em 0;"><img src="https://blog.cloudflare.com/_image?href=https%3A%2F%2Fblog.cloudflare.com%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01MAJ6HZ3CDXP7YQMNGD9TZFJ0.png&amp;w=715&amp;h=402&amp;f=webp&amp;fit=cover&amp;position=center" alt="" style="max-width:100%;height:auto;border-radius:8px;" /><figcaption style="font-size:0.85em;color:#666;margin-top:0.4em;"></figcaption></figure></p>
+<p>KV Cache 感知路由将 GPU 本地缓存（L1）命中率从 <strong>58.2% 提升至 87.3%</strong>；需要从 Mooncake（L3）跨网拉取的 Token 占比从 33.2% 骤降至 <strong>5.0%</strong>，引擎排队耗时下降了 <strong>84%</strong>。</p>
+<h3>生产环境实战表现</h3>
+<p>将 DeepSeek-V4.1-Flash-1214 的生产流量切换至 TEPD 后，p50 TTFT 降至 1 秒以内，<strong>p95 TTFT 从 10.31 秒腰斩至 4.96 秒（降幅 51.9%）</strong>；每秒处理的提示词 Token 吞吐量<strong>增长 24.2%</strong>，同时 Prefill 队列的 p99 等待时间直接减半（从 4.43 秒降至 2.20 秒）。</p>
+<p><figure style="margin:1.2em 0;"><img src="https://blog.cloudflare.com/_image?href=https%3A%2F%2Fblog.cloudflare.com%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01MAJ6HSTSR3E1WC3JBXD9P3NR.png&amp;w=715&amp;h=402&amp;f=webp&amp;fit=cover&amp;position=center" alt="" style="max-width:100%;height:auto;border-radius:8px;" /><figcaption style="font-size:0.85em;color:#666;margin-top:0.4em;"></figcaption></figure></p>
+<p>得益于 KV Cache 感知路由，Prefill GPU 本地缓存（L1）命中率从 34% 提升至 <strong>51%</strong>；L1 未命中部分通过 Mooncake（L3）复用的比例从 76% 提升至 <strong>86%</strong>。更重要的是，对于前缀已缓存的多模态请求，系统直接<strong>跳过了 92.36% 的冗余视觉编码调用</strong>。</p>
+<h3>下一步计划</h3>
+<p>TEPD（Tokenize-Encode-Prefill-Decode）解耦架构在传统 PD 分离的基础上更进一步，大幅提升了多模态大模型推理的吞吐量并显著压低了长尾延迟。未来几周，我们计划将分词与视觉编码解耦逐步推广到 Workers AI 旗下的其余模型目录中；同时我们正积极向上游 vLLM 提交上述关于调度与 Mooncake L3 缓存加载的优化补丁，并与 <strong>SGLang</strong> 团队合作推进上游改动，让这一开源推理引擎同样原生支持 TEPD 解耦架构。此外，受 DeepInfer 启发，我们还在推进更深层次的负载均衡重构，敬请期待后续分享。</p>
+<hr style="border:none;border-top:1px solid #e2e8f0;margin:24px 0 14px;" /><p style="font-size:0.88em;color:#64748b;">原文标题：Beyond prefill-decode: scaling open-weight multimodal LLMs with TEPD disaggregation<br />原文链接：<a href="https://blog.cloudflare.com/tepd-disaggregation/" target="_blank" rel="noopener noreferrer">https://blog.cloudflare.com/tepd-disaggregation/</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Mistral 成立科学探索团队 Mistral Discovery：将低成本、可本地运行的前沿科学 AI 交到科学家手中</title>
+      <link>https://mistral.ai/news/mistral-discovery/</link>
+      <guid isPermaLink="false">https://mistral.ai/news/mistral-discovery</guid>
+      <pubDate>Tue, 22 Dec 2026 12:00:00 +0000</pubDate>
+      <category>顶级模型厂商</category>
+      <dc:creator>Mistral AI News</dc:creator>
+      <description><![CDATA[Mistral AI 正式进军 AI for Science：不仅联手 CERN、CNRS、INRIA、ASML 构建物理仿真与开源数学数据集，还公布了 Mistral 5 Flash/Nano 惊人的低成本推理战绩——不到 1 美元拿下 2026 IMO 满分 42/42，单台笔记本即可跑科研级数学推理。]]></description>
+      <content:encoded><![CDATA[<div style="background:#f8fafc;border:1px solid #e2e8f0;border-left:4px solid #2563eb;border-radius:8px;padding:14px 16px;margin-bottom:20px;"><div style="font-size:0.85em;color:#475569;margin-bottom:8px;"><strong>顶级模型厂商</strong> · Mistral AI News</div><p style="margin:0 0 10px 0;font-weight:600;color:#0f172a;">推荐理由：Mistral AI 正式进军 AI for Science：不仅联手 CERN、CNRS、INRIA、ASML 构建物理仿真与开源数学数据集，还公布了 Mistral 5 Flash/Nano 惊人的低成本推理战绩——不到 1 美元拿下 2026 IMO 满分 42/42，单台笔记本即可跑科研级数学推理。</p><div style="font-weight:600;margin-bottom:6px;color:#0f172a;">核心导读</div><ul style="margin:0;padding-left:1.3em;"><li style="margin-bottom:0.35em;">Mistral 宣布成立对标“贝尔实验室精神”的新研究团队 Mistral Discovery，聚焦物理、化学、材料与数学领域的基础科学难题，并反对前沿科学 AI 被少数闭源巨头垄断。</li><li style="margin-bottom:0.35em;">定位超越简单流程自动化：重点构建“新型计算科学仪器”，包括用于量子多体材料的物理感知 Transformer、联手 CERN 基于数十亿次 LHC 对撞模拟训练专用物理模型、与 ASML 合作加速流场预测，以及毫米级汽车碰撞形变基础模型 Crashtral。</li><li style="margin-bottom:0.35em;">科学推理性价比取得重大突破：Mistral 5 Flash 与 Nano 参数量仅为竞品 Kimi K3.1 的 1/7，在 CritPt、RiemannBench 上超越 Claude Fable 5.1；在 2026 IMO 中 Flash 以不到 1 美元成本斩获 42/42 满分（对比 Claude 需 51 美元），Nano 在学生笔记本上花不到 3 美元解出 4 道 Erdős 猜想问题。</li><li style="margin-bottom:0.35em;">坚持彻底开放路线：公开方法论、思维链轨迹与数据集，并与法国国家科研中心（CNRS）、INRIA 及全球数学家共建开源数学数据集。</li></ul></div>
+<p>近几个月来，数学与计算机科学领域涌现了诸多惊人突破。然而颇具讽刺意味的是，正是科学家们的研究孕育了这些前沿模型，他们如今却越来越难以确保自己能用上这些工具——谁能访问、允许提出什么问题，正逐渐由少数把守科学发现大门的商业公司说了算。</p>
+<p>科学是人类理解宇宙的方式。一项发现唯有在他人能够理解并在其基础上继续推进时，才真正具有意义；未来的科学绝不能在紧闭的门后诞生。今天，我们宣布成立 <strong>Mistral Discovery</strong>——这是我们对“科学主权（scientific sovereignty）”的承诺：将驱动科学发现的方法与工具（包括最前沿的 AI 模型）彻底向科学界开放。</p>
+<p><strong>Mistral Discovery</strong> 是 Mistral 内部全新设立的科学研究团队与开放合作计划。我们秉承“贝尔实验室（Bell Labs）”的精神，将领域科学家、AI 研究员与工程师汇聚一堂，共同攻克最具挑战性的基础科学问题。团队肩负双重使命：一方面与 Mistral 内外的科学家携手开展雄心勃勃的前沿研究；另一方面用最硬核的科学难题反哺下一代开源模型与 AI 工具，让全球科学家都能站在其上继续探索。</p>
+<p>事实上，该团队已低调运转数月，一边开展基础物理研究，一边显著提升了我们最新一代模型的科学推理能力。目前团队已有十余位科学家，并将在明年大幅扩张，背后享有 Mistral 全力投入的研发、工程与算力资源支持。</p>
+<h3>我们有何不同</h3>
+<h4>1. 工具定位：打造新型计算科学仪器，而非止步于简单自动化</h4>
+<p>近期许多 AI for Science 进展主要聚焦于自动化科研中狭隘、重复的事务性工作。但科学真正向前跃进，靠的从来是<strong>拓展人类观测、模拟与理解边界的新仪器与新工具</strong>。机器学习此前已在蛋白质折叠、分子动力学与气象预报领域印证了这一点。在 Mistral Discovery，我们将为物理世界构建全新的模拟方法——横跨从量子物质到宏观分子与材料的各个尺度——并应用于清洁能源、化学工程与药物研发等领域。</p>
+<h4>2. 前沿科学推理：人人触手可及</h4>
+<p>在物理模拟之外，我们直接与 Mistral 核心模型团队协作打磨科学推理与 LLM 工作流。我们的目标不是打造一个锁在超大规模云巨头预算背后的“闭源神谕（proprietary oracle）”，而是让<strong>前沿推理足够开放、足够快、足够便宜</strong>，甚至在高校实验室硬件乃至一台普通笔记本电脑上就能运行。</p>
+<p>这一路线已经结出硕果：<strong>Mistral 5 Flash</strong> 与 <strong>Mistral 5 Nano</strong> 在前沿物理与数学基准测试中领跑开源权重模型，并在 CritPt 与 RiemannBench 上超越了 <strong>Claude Fable 5.1</strong>。我们的模型体量只有开源竞品 Kimi K3.1 的 <strong>1/7</strong>，轻巧到 Nano 甚至能在单台笔记本上完成科研级别的数学推理。</p>
+<h4>3. 开放是科学的基石</h4>
+<p>秉承我们一贯的开源权重文化，我们公开支撑成果的一切核心要素——包括方法论、数据集与思考轨迹（thinking traces），确保世界各地的科学家都能复现并延展我们的工作（例如我们发布的 <a href="https://www.alphaxiv.org/abs/2611.mistral-large-4" target="_blank" rel="noopener noreferrer">Mistral Large 4 完整训练技术报告</a>）。我们期待与公共科研机构携手，共同定义真正造福整个科学界的 AI 工具与工作流。</p>
+<h3>面向物理世界的新雄心</h3>
+<p>提升科学的志向，意味着打造新仪器，而不只是把旧流程自动化。对原子、分子、材料与蛋白质的传统数值模拟往往算力昂贵到令人望而却步，极大限制了科学家能验证的假设范围。我们的目标是借助机器学习驱动的模拟工具，打通量子物理与宏观物性之间的鸿沟。</p>
+<h4>面向强量子关联材料的物理感知 Transformer</h4>
+<p>预测具有强量子效应的材料特性极具挑战，却是设计新材料的关键。我们团队与巴黎综合理工学院（École Polytechnique）合作，近期发布了两篇预印本论文（<a href="https://arxiv.org/html/2612.08449v2" target="_blank" rel="noopener noreferrer">arXiv:2612.08449</a>、<a href="https://arxiv.org/html/2612.15105v1" target="_blank" rel="noopener noreferrer">arXiv:2612.15105</a>），提出了全新的神经网络架构，可更精准地预测材料及用于构建量子模拟器的原子气体的动力学性质。</p>
+<h4>让科学家直接“上手把玩”物理规律</h4>
+<p>前沿模型还能极大缩短从论文公式到交互式科研工具之间的距离。一名统计物理博士生仅从一篇描述随机流体动力学算法的论文和同事的一段 CUDA 代码出发，通过 <code>vibe-cli</code> 借助 Mistral 5 Flash 迅速构建了一套自带快速傅里叶变换（FFT）的<a href="https://github.com/mistral/mistral-5-discovery-release-20261222" target="_blank" rel="noopener noreferrer">交互式 WebGPU 可视化模拟器</a>，可实时模拟数十万粒子的运动。</p>
+<h4>打通基础科学与工业应用的桥梁</h4>
+<p>通过与 CNRS、INRIA、多所顶尖高校以及 <strong>CERN、ASML、三星（Samsung）</strong> 合作，我们在奠定新科研工具基础的同时，也将最棘手的真实科学问题反哺回自身研究：</p>
+<ul><li><strong>CERN（欧洲核子研究中心）</strong>：双方已签署合作意向书，将基于数十亿次大型强子对撞机（LHC）模拟碰撞数据训练专用物理模型，助力粒子物理研究与下一代探测器设计（见 <a href="https://home.cern/cern-and-mistral-join-forces-to-accelerate-ai-for-science/" target="_blank" rel="noopener noreferrer">CERN 官方公告</a>）。</li><li><strong>ASML</strong>：我们的应用科学团队近期构建了一款 Transformer 模型，可根据材料属性预测压力场与速度场行为，同时大幅降低计算成本（<a href="https://arxiv.org/abs/2610.14687" target="_blank" rel="noopener noreferrer">arXiv:2610.14687</a>）。</li><li><strong>工业工程</strong>：我们的 AI for Engineering 团队不久前推出了物理基础模型 <a href="https://mistral.ai/news/mistral-crash-dynamics/" target="_blank" rel="noopener noreferrer">Crashtral</a>，能够以极低成本实现毫米级精度的汽车碰撞形变预测。</li></ul>
+<h3>让每位研究者都能用得起的开放前沿 AI</h3>
+<p>Discovery 团队的科学家直接参与塑造通用模型的科研推理能力，并推动面向特定场景的小型专用模型研发。</p>
+<h4>极低预算实现前沿科研智能</h4>
+<p>过去三个月，我们的模型在科研级问题上的表现实现了跨越式提升：从落后一路跃居开源权重领跑者，在 CritPt、RiemannBench、<a href="https://matharena.ai/?comp=arxiv_false--november&amp;view=problem" target="_blank" rel="noopener noreferrer">BrokenArXiv</a> 以及综合榜单 <a href="https://matharena.ai/models" target="_blank" rel="noopener noreferrer">MathArena</a> 上均位居开源第一，并在 CritPt 和 RiemannBench 上超越了 Claude Fable 5.1。</p>
+<p>但如果科研人员用不起，再强的突破也意义有限——而两款 Mistral 5 模型彻底改变了成本方程：<strong>试错成本越低，科学家就越敢于大胆探索。</strong></p>
+<ul><li><strong>Erdős 数学问题</strong>：我们最小的模型 <strong>Mistral 5 Nano</strong> 仅在一台学生笔记本电脑上、以<strong>不到 3 美元</strong>的成本，就给出了 4 道 Erdős 问题的解答（<a href="https://github.com/mistral/mistral-5-discovery-release-20261222" target="_blank" rel="noopener noreferrer">公开仓库</a>）。</li><li><strong>2026 国际数学奥林匹克（IMO）</strong>：Mistral 5 Flash 与 Claude Fable 5 均斩获 <strong>42/42 满分</strong>，但 Flash 的推理成本<strong>不到 1 美元</strong>，而 Claude 需要 <strong>51 美元</strong>；更轻量的 Nano 也以约 2 美元的成本轻松越过 29 分金牌线。</li><li><strong>2026 普特南数学竞赛（Putnam，12 月 5 日举行）</strong>：Flash 与 Nano 均解出 12 道题中的 <strong>11 道</strong>（仅 Nano 在 C2、Flash 在 D3 上有微小失误）。</li></ul>
+<p>以上所有评测均在无联网、无外部工具的沙箱环境中独立运行，由独立的第三方前沿模型评判，并采取严格措施排除了训练数据污染。</p>
+<h4>与社区共建开源数据集</h4>
+<p>唯有在阳光下与研究社区共同建设，科学 AI 才能长久保持开放。作为第一步具体举措，我们正与法国国家科研中心（CNRS）、法国国家信息与自动化研究所（INRIA）及全球数学家合作，构建一套完全开源的高阶数学数据集，让前沿数学推理能力真正向所有人开放。</p>
+<h4>面向科学界的开放邀请</h4>
+<p>一位科学家能否用上最好的 AI 模型，绝不应取决于谁给他发薪水。无论你是想加入 Mistral 开展研究，还是希望代表高校、科研院所或工业实验室与我们合作，都欢迎<a href="https://mistral.ai/contact" target="_blank" rel="noopener noreferrer">联系我们</a>。目前 Mistral Discovery 成员已在巴黎综合理工学院与巴黎高等师范学院（ENS）授课，并将持续举办研讨会、接待访问学者与学生、共同发起旗舰级前沿项目。</p>
+<p>我们正在迈向人类科学家与“AI 联合科学家”真正共创的新时代——不断拓展人类知识与好奇心的边界。欢迎加入我们（目前团队正开放物理、化学、材料、数学、生物医学领域专家、AI 研究员、计算化学负责人、量子物理学家及科研实习生等多个岗位）。</p>
+<hr style="border:none;border-top:1px solid #e2e8f0;margin:24px 0 14px;" /><p style="font-size:0.88em;color:#64748b;">原文标题：Mistral Discovery: Frontier AI in the hands of scientists<br />原文链接：<a href="https://mistral.ai/news/mistral-discovery/" target="_blank" rel="noopener noreferrer">https://mistral.ai/news/mistral-discovery/</a></p>]]></content:encoded>
+    </item>
   </channel>
 </rss>

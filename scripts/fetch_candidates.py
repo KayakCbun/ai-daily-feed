@@ -9,6 +9,7 @@ from __future__ import annotations
 import argparse
 import concurrent.futures
 import email.utils
+import gzip
 import html
 import json
 import re
@@ -112,7 +113,10 @@ def http_get(url: str, timeout: int = 12, retries: int = 2) -> bytes:
                 },
             )
             with urllib.request.urlopen(req, timeout=timeout, context=ctx) as resp:
-                return resp.read()
+                data = resp.read()
+                if resp.headers.get("Content-Encoding", "").lower() == "gzip" or data[:2] == b"\x1f\x8b":
+                    data = gzip.decompress(data)
+                return data
         except Exception as err:
             last_err = err
             if attempt < retries:

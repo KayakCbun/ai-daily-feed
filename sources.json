@@ -84,9 +84,8 @@
       "id": "mistral-news",
       "name": "Mistral AI News",
       "category": "顶级模型厂商",
-      "type": "html_links",
-      "url": "https://mistral.ai/news/",
-      "link_pattern": "^https://mistral\\.ai/news/[a-z0-9][a-z0-9-]+/?$",
+      "type": "rss",
+      "url": "https://mistral.ai/news/rss",
       "language": "en",
       "enabled": true
     },

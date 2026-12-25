@@ -1,3 +1,79 @@
 {
-  "urls": {}
+  "urls": {
+    "https://vercel.com/blog/building-vgpu-a-webgpu-library-designed-by-and-for-agents": {
+      "status": "published",
+      "title": "为 Coding Agent 而生的图形库：Vercel 开源 WebGPU 库 vgpu 背后的 Agent-First 设计哲学",
+      "updated_at": "2026-12-25T08:33:23.825453Z"
+    },
+    "https://blog.cloudflare.com/tepd-disaggregation": {
+      "status": "published",
+      "title": "超越 Prefill-Decode 分离：Cloudflare 如何用 TEPD 解耦架构扩展开源多模态大模型推理",
+      "updated_at": "2026-12-25T08:33:23.825453Z"
+    },
+    "https://mistral.ai/news/mistral-discovery": {
+      "status": "published",
+      "title": "Mistral 成立科学探索团队 Mistral Discovery：将低成本、可本地运行的前沿科学 AI 交到科学家手中",
+      "updated_at": "2026-12-25T08:33:23.825453Z"
+    },
+    "https://simonwillison.net/2026/Dec/24/dbshare-town": {
+      "status": "skipped",
+      "title": "Sharing SQLite databases with others on dbshare.town (Datasette Advent Day 24)",
+      "updated_at": "2026-12-25T08:33:23.825453Z"
+    },
+    "https://vercel.com/changelog/glm-5-4-from-z-ai-is-now-available-on-vercel-token-pass": {
+      "status": "skipped",
+      "title": "GLM 5.4 from Z.ai is now available on Vercel Token Pass",
+      "updated_at": "2026-12-25T08:33:23.825453Z"
+    },
+    "https://vercel.com/blog/nitro-v3-on-vercel": {
+      "status": "skipped",
+      "title": "Nitro v3 on Vercel",
+      "updated_at": "2026-12-25T08:33:23.825453Z"
+    },
+    "https://vercel.com/changelog/monitor-delivery-health-for-vercel-drains": {
+      "status": "skipped",
+      "title": "Monitor delivery health for Vercel Drains",
+      "updated_at": "2026-12-25T08:33:23.825453Z"
+    },
+    "https://simonwillison.net/2026/Dec/23/datasette-edit": {
+      "status": "skipped",
+      "title": "Datasette Edit (Datasette Advent Day 23)",
+      "updated_at": "2026-12-25T08:33:23.825453Z"
+    },
+    "https://vercel.com/changelog/vercel-drives-are-now-accessible-without-a-sandbox": {
+      "status": "skipped",
+      "title": "Vercel Drives are now accessible without a Sandbox",
+      "updated_at": "2026-12-25T08:33:23.825453Z"
+    },
+    "https://simonwillison.net/2026/Dec/23/boris-cherny": {
+      "status": "skipped",
+      "title": "Quoting Boris Cherny",
+      "updated_at": "2026-12-25T08:33:23.825453Z"
+    },
+    "https://mistral.ai/news/rss": {
+      "status": "skipped",
+      "title": "Rss",
+      "updated_at": "2026-12-25T08:33:23.825453Z"
+    },
+    "https://mistral.ai/news/mistral-5": {
+      "status": "skipped",
+      "title": "ResearchMistral 5. Nano and FlashDecember 17, 2026By Mistral",
+      "updated_at": "2026-12-25T08:33:23.825453Z"
+    },
+    "https://blog.langchain.com/langsmith-platform": {
+      "status": "skipped",
+      "title": "LangSmith Platform",
+      "updated_at": "2026-12-25T08:33:23.825453Z"
+    },
+    "https://blog.langchain.com/oss-overview": {
+      "status": "skipped",
+      "title": "Open Source",
+      "updated_at": "2026-12-25T08:33:23.825453Z"
+    },
+    "https://blog.langchain.com/deep-agents": {
+      "status": "skipped",
+      "title": "deepagentsBuild long-running agents for complex tasks",
+      "updated_at": "2026-12-25T08:33:23.825453Z"
+    }
+  }
 }

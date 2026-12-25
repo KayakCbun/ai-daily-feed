@@ -181,7 +181,7 @@ class ArticleExtractor(HTMLParser):
         return "\n".join(cleaned_lines).strip()
 
 
-def fetch_url(url: str, max_chars: int = 24000) -> dict[str, Any]:
+def fetch_url(url: str, max_chars: int = 36000) -> dict[str, Any]:
     ctx = ssl.create_default_context()
     req = urllib.request.Request(
         url,
