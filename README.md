@@ -19,6 +19,6 @@
 
 ## 脚本说明（纯 Python 3 标准库，零外部依赖）
 
-- `scripts/fetch_candidates.py`：抓取近 48 小时新文章并与 `state/seen.json` 去重，输出 `state/candidates.json`。
-- `scripts/fetch_article.py <url>`：提取指定文章的干净正文文本，供高质量全文翻译使用。
+- `scripts/fetch_candidates.py`：并发抓取近 48 小时所有官方博客 RSS/Atom、网页及 **X.com 官方账号实时推文（通过 FxEmbed API）**，过滤噪声并与 `state/seen.json` 去重，输出 `state/candidates.json`。
+- `scripts/fetch_article.py <url>`：提取指定文章的干净正文文本；自动识别 `x.com/.../status/<id>` 链接并通过 FxEmbed `/2/thread/{id}` 展开完整线程、X Article、引用推文与配图。
 - `scripts/build_and_publish.py`：将 `articles/` 下的中文精译 JSON 构建为 `docs/feed.xml` 与 `docs/index.html`，更新去重记录，并可通过 `--push` 推送至 GitHub Pages。

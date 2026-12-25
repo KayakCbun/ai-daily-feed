@@ -14,6 +14,7 @@ import json
 import re
 import subprocess
 import sys
+import time
 import urllib.parse
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -587,11 +588,17 @@ def git_push(message: str) -> None:
         print("No git changes to commit.")
         return
     run_git("commit", "-m", message)
-    push = run_git("push", "origin", "main", check=False)
-    if push.returncode != 0:
-        print(f"ERROR pushing to origin main:\n{push.stderr}", file=sys.stderr)
-        raise SystemExit(push.returncode)
-    print(f"Pushed to GitHub: {message}")
+    last_err = ""
+    for attempt in range(3):
+        push = run_git("push", "origin", "main", check=False)
+        if push.returncode == 0:
+            print(f"Pushed to GitHub: {message}")
+            return
+        last_err = push.stderr
+        if attempt < 2:
+            time.sleep(2 * (attempt + 1))
+    print(f"ERROR pushing to origin main:\n{last_err}", file=sys.stderr)
+    raise SystemExit(1)
 
 
 def main() -> int:
