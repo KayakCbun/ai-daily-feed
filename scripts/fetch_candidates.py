@@ -15,6 +15,7 @@ import json
 import re
 import ssl
 import sys
+import threading
 import time
 import urllib.error
 import urllib.parse
@@ -35,6 +36,7 @@ USER_AGENT = (
     "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
     "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
 )
+FXEMBED_SEM = threading.Semaphore(2)
 
 
 def normalize_url(url: str) -> str:
@@ -281,12 +283,95 @@ def parse_html_links(raw_html: bytes, source: dict[str, Any]) -> list[dict[str, 
     return items
 
 
+def parse_x_fxembed(raw_json: bytes, source: dict[str, Any]) -> list[dict[str, Any]]:
+    data = json.loads(raw_json.decode("utf-8", "ignore"))
+    results = data.get("results") or []
+    handle = source.get("handle", "")
+    min_likes = int(source.get("min_likes", 50))
+    items: list[dict[str, Any]] = []
+
+    for tw in results:
+        if not isinstance(tw, dict):
+            continue
+        # Skip replies to other users
+        if tw.get("replying_to"):
+            continue
+        likes = int(tw.get("likes") or 0)
+        views = int(tw.get("views") or 0)
+        reposts = int(tw.get("reposts") or 0)
+        is_repost = bool(tw.get("reposted_by"))
+        is_note = bool(tw.get("is_note_tweet"))
+        article = tw.get("article") if isinstance(tw.get("article"), dict) else None
+
+        # Skip routine reposts unless viral (>= 2000 likes) or an X Article
+        if is_repost and not article and likes < 2000:
+            continue
+        # Skip low-signal short tweets unless note tweet or X Article
+        if not is_note and not article and likes < min_likes:
+            continue
+
+        url = tw.get("url") or f"https://x.com/{handle}/status/{tw.get('id', '')}"
+        ts = tw.get("created_timestamp")
+        if ts:
+            pub_dt = datetime.fromtimestamp(int(ts), tz=timezone.utc)
+        else:
+            pub_dt = parse_datetime(tw.get("created_at"))
+
+        text = (tw.get("text") or "").strip()
+        quote = tw.get("quote") if isinstance(tw.get("quote"), dict) else None
+        if article and article.get("title"):
+            title = f"[X Article] {article['title']}"
+            body_preview = article.get("preview_text") or text
+        else:
+            first_line = next((ln.strip() for ln in text.splitlines() if ln.strip()), "")
+            title = (first_line[:110] + ("…" if len(first_line) > 110 else "")) or f"@{handle} update"
+            if is_repost:
+                orig_author = (tw.get("author") or {}).get("screen_name", "")
+                if orig_author and orig_author.lower() != handle.lower():
+                    title = f"[RT @{orig_author}] {title}"
+            body_preview = text
+
+        meta_bits = [f"❤ {likes}"]
+        if reposts:
+            meta_bits.append(f"🔁 {reposts}")
+        if views:
+            meta_bits.append(f"👁 {views}")
+        if is_note:
+            meta_bits.append("长推")
+        if article:
+            meta_bits.append("X Article")
+        summary = f"({' | '.join(meta_bits)}) {body_preview}"
+        if quote and quote.get("text"):
+            q_author = (quote.get("author") or {}).get("screen_name", "")
+            summary += f" [引用 @{q_author}: {quote['text'][:160]}]"
+
+        items.append(
+            {
+                "title": title,
+                "url": url,
+                "norm_url": normalize_url(url),
+                "published_at": pub_dt.isoformat().replace("+00:00", "Z") if pub_dt else None,
+                "summary": summary[:600],
+                "feed_content_len": len(text),
+            }
+        )
+    return items
+
+
 def fetch_source(source: dict[str, Any]) -> tuple[dict[str, Any], list[dict[str, Any]], str | None]:
     try:
-        raw = http_get(source["url"])
-        if source.get("type") == "html_links":
+        src_type = source.get("type", "rss")
+        if src_type == "x_fxembed":
+            handle = source["handle"]
+            api_url = f"https://api.fxtwitter.com/2/profile/{urllib.parse.quote(handle)}/statuses?count=12"
+            with FXEMBED_SEM:
+                raw = http_get(api_url, timeout=12, retries=3)
+            items = parse_x_fxembed(raw, source)
+        elif src_type == "html_links":
+            raw = http_get(source["url"])
             items = parse_html_links(raw, source)
         else:
+            raw = http_get(source["url"])
             items = parse_rss_or_atom(raw, source)
         return source, items, None
     except Exception as err:
@@ -338,7 +423,8 @@ def main() -> int:
         for fut in concurrent.futures.as_completed(futures):
             source, items, err = fut.result()
             if err:
-                errors.append({"source": source["name"], "url": source["url"], "error": err})
+                src_url = source.get("url") or f"https://x.com/{source.get('handle', '')}"
+                errors.append({"source": source["name"], "url": src_url, "error": err})
                 continue
             kept = 0
             for item in items:

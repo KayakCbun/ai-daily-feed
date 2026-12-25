@@ -345,6 +345,246 @@
       "url": "https://www.oneusefulthing.org/feed",
       "language": "en",
       "enabled": true
+    },
+    {
+      "id": "x-openai",
+      "name": "OpenAI (X.com)",
+      "category": "X 实时发布",
+      "type": "x_fxembed",
+      "handle": "OpenAI",
+      "min_likes": 300,
+      "language": "en",
+      "enabled": true
+    },
+    {
+      "id": "x-openaidevs",
+      "name": "OpenAI Developers (X.com)",
+      "category": "X 实时发布",
+      "type": "x_fxembed",
+      "handle": "OpenAIDevs",
+      "min_likes": 150,
+      "language": "en",
+      "enabled": true
+    },
+    {
+      "id": "x-anthropic",
+      "name": "Anthropic (X.com)",
+      "category": "X 实时发布",
+      "type": "x_fxembed",
+      "handle": "AnthropicAI",
+      "min_likes": 300,
+      "language": "en",
+      "enabled": true
+    },
+    {
+      "id": "x-claudeai",
+      "name": "Claude (X.com)",
+      "category": "X 实时发布",
+      "type": "x_fxembed",
+      "handle": "claudeai",
+      "min_likes": 200,
+      "language": "en",
+      "enabled": true
+    },
+    {
+      "id": "x-claudedevs",
+      "name": "Claude Developers (X.com)",
+      "category": "Agent Harness 与工程",
+      "type": "x_fxembed",
+      "handle": "ClaudeDevs",
+      "min_likes": 150,
+      "language": "en",
+      "enabled": true
+    },
+    {
+      "id": "x-bcherny",
+      "name": "Boris Cherny / Claude Code (X.com)",
+      "category": "Agent Harness 与工程",
+      "type": "x_fxembed",
+      "handle": "bcherny",
+      "min_likes": 200,
+      "language": "en",
+      "enabled": true
+    },
+    {
+      "id": "x-deepmind",
+      "name": "Google DeepMind (X.com)",
+      "category": "X 实时发布",
+      "type": "x_fxembed",
+      "handle": "GoogleDeepMind",
+      "min_likes": 200,
+      "language": "en",
+      "enabled": true
+    },
+    {
+      "id": "x-googleai",
+      "name": "Google AI (X.com)",
+      "category": "X 实时发布",
+      "type": "x_fxembed",
+      "handle": "GoogleAI",
+      "min_likes": 200,
+      "language": "en",
+      "enabled": true
+    },
+    {
+      "id": "x-aiatmeta",
+      "name": "AI at Meta (X.com)",
+      "category": "X 实时发布",
+      "type": "x_fxembed",
+      "handle": "AIatMeta",
+      "min_likes": 150,
+      "language": "en",
+      "enabled": true
+    },
+    {
+      "id": "x-mistral",
+      "name": "Mistral AI (X.com)",
+      "category": "X 实时发布",
+      "type": "x_fxembed",
+      "handle": "MistralAI",
+      "min_likes": 150,
+      "language": "en",
+      "enabled": true
+    },
+    {
+      "id": "x-cursor",
+      "name": "Cursor (X.com)",
+      "category": "Agent Harness 与工程",
+      "type": "x_fxembed",
+      "handle": "cursor",
+      "min_likes": 150,
+      "language": "en",
+      "enabled": true
+    },
+    {
+      "id": "x-cognition",
+      "name": "Cognition / Devin (X.com)",
+      "category": "Agent Harness 与工程",
+      "type": "x_fxembed",
+      "handle": "cognition",
+      "min_likes": 150,
+      "language": "en",
+      "enabled": true
+    },
+    {
+      "id": "x-manus",
+      "name": "Manus AI (X.com)",
+      "category": "AI 应用与产品更新",
+      "type": "x_fxembed",
+      "handle": "ManusAI",
+      "min_likes": 150,
+      "language": "en",
+      "enabled": true
+    },
+    {
+      "id": "x-vllm",
+      "name": "vLLM Project (X.com)",
+      "category": "开源与工程生态",
+      "type": "x_fxembed",
+      "handle": "vllm_project",
+      "min_likes": 100,
+      "language": "en",
+      "enabled": true
+    },
+    {
+      "id": "x-huggingface",
+      "name": "Hugging Face (X.com)",
+      "category": "开源与工程生态",
+      "type": "x_fxembed",
+      "handle": "huggingface",
+      "min_likes": 150,
+      "language": "en",
+      "enabled": true
+    },
+    {
+      "id": "x-vercel",
+      "name": "Vercel (X.com)",
+      "category": "开源与工程生态",
+      "type": "x_fxembed",
+      "handle": "vercel",
+      "min_likes": 150,
+      "language": "en",
+      "enabled": true
+    },
+    {
+      "id": "x-minimax",
+      "name": "MiniMax (X.com)",
+      "category": "国内头部模型团队",
+      "type": "x_fxembed",
+      "handle": "MiniMax__AI",
+      "min_likes": 80,
+      "language": "en",
+      "enabled": true
+    },
+    {
+      "id": "x-qwen",
+      "name": "Qwen 通义千问 (X.com)",
+      "category": "国内头部模型团队",
+      "type": "x_fxembed",
+      "handle": "Alibaba_Qwen",
+      "min_likes": 100,
+      "language": "en",
+      "enabled": true
+    },
+    {
+      "id": "x-deepseek",
+      "name": "DeepSeek (X.com)",
+      "category": "国内头部模型团队",
+      "type": "x_fxembed",
+      "handle": "deepseek_ai",
+      "min_likes": 150,
+      "language": "en",
+      "enabled": true
+    },
+    {
+      "id": "x-kimi",
+      "name": "Kimi / Moonshot (X.com)",
+      "category": "国内头部模型团队",
+      "type": "x_fxembed",
+      "handle": "Kimi_Moonshot",
+      "min_likes": 100,
+      "language": "en",
+      "enabled": true
+    },
+    {
+      "id": "x-zai",
+      "name": "Z.ai / 智谱 (X.com)",
+      "category": "国内头部模型团队",
+      "type": "x_fxembed",
+      "handle": "Zai_org",
+      "min_likes": 100,
+      "language": "en",
+      "enabled": true
+    },
+    {
+      "id": "x-karpathy",
+      "name": "Andrej Karpathy (X.com)",
+      "category": "独立研究者",
+      "type": "x_fxembed",
+      "handle": "karpathy",
+      "min_likes": 500,
+      "language": "en",
+      "enabled": true
+    },
+    {
+      "id": "x-simonw",
+      "name": "Simon Willison (X.com)",
+      "category": "独立研究者",
+      "type": "x_fxembed",
+      "handle": "simonw",
+      "min_likes": 150,
+      "language": "en",
+      "enabled": true
+    },
+    {
+      "id": "x-rasbt",
+      "name": "Sebastian Raschka (X.com)",
+      "category": "独立研究者",
+      "type": "x_fxembed",
+      "handle": "rasbt",
+      "min_likes": 200,
+      "language": "en",
+      "enabled": true
     }
   ]
 }

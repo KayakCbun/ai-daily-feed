@@ -181,7 +181,121 @@ class ArticleExtractor(HTMLParser):
         return "\n".join(cleaned_lines).strip()
 
 
+def _format_fx_tweet(tw: dict[str, Any], index: int | None = None) -> str:
+    parts: list[str] = []
+    author = tw.get("author") or {}
+    handle = author.get("screen_name", "")
+    name = author.get("name", handle)
+    header = f"### Thread #{index}" if index and index > 1 else f"## {name} (@{handle})"
+    parts.append(header)
+    meta = []
+    if tw.get("created_at"):
+        meta.append(tw["created_at"])
+    if tw.get("likes") is not None:
+        meta.append(f"Likes: {tw['likes']}")
+    if tw.get("reposts") is not None:
+        meta.append(f"Reposts: {tw['reposts']}")
+    if tw.get("views") is not None:
+        meta.append(f"Views: {tw['views']}")
+    if meta:
+        parts.append(" | ".join(meta))
+
+    text = (tw.get("text") or "").strip()
+    if text:
+        parts.append(text)
+
+    # X Article content if available
+    article = tw.get("article")
+    if isinstance(article, dict):
+        if article.get("title"):
+            parts.append(f"\n### [X Article] {article['title']}")
+        content = article.get("content")
+        blocks = content.get("blocks", []) if isinstance(content, dict) else []
+        if blocks:
+            for blk in blocks:
+                bt = (blk.get("text") or "").strip()
+                if bt:
+                    parts.append(bt)
+        elif article.get("preview_text"):
+            parts.append(article["preview_text"])
+
+    # Media photos
+    media = tw.get("media")
+    if isinstance(media, dict):
+        for photo in media.get("photos") or []:
+            purl = photo.get("url")
+            alt = (photo.get("altText") or "").strip()
+            if purl:
+                parts.append(f"![{alt}]({purl})")
+
+    # Quoted tweet
+    quote = tw.get("quote")
+    if isinstance(quote, dict) and quote.get("text"):
+        qa = (quote.get("author") or {}).get("screen_name", "")
+        parts.append(f"\n> Quoted @{qa} ({quote.get('url', '')}):\n> " + quote["text"].replace("\n", "\n> "))
+
+    return "\n\n".join(parts)
+
+
+def fetch_x_thread(url: str, max_chars: int = 36000) -> dict[str, Any]:
+    m = re.search(r"(?:x\.com|twitter\.com)/[^/]+/status/(\d+)", url)
+    if not m:
+        raise ValueError(f"Not a valid X status URL: {url}")
+    status_id = m.group(1)
+    ctx = ssl.create_default_context()
+
+    data: dict[str, Any] | None = None
+    for endpoint in (
+        f"https://api.fxtwitter.com/2/thread/{status_id}",
+        f"https://api.fxtwitter.com/2/status/{status_id}",
+    ):
+        try:
+            req = urllib.request.Request(endpoint, headers={"User-Agent": "ai-daily-feed/1.0"})
+            with urllib.request.urlopen(req, timeout=15, context=ctx) as resp:
+                data = json.loads(resp.read().decode("utf-8", "ignore"))
+                break
+        except Exception:
+            continue
+    if not data:
+        raise RuntimeError(f"Failed to fetch X status {status_id} from FxEmbed")
+
+    thread = data.get("thread")
+    if not isinstance(thread, list) or not thread:
+        single = data.get("status") or data.get("tweet")
+        thread = [single] if isinstance(single, dict) else []
+    if not thread:
+        raise RuntimeError(f"Empty thread payload for X status {status_id}")
+
+    first = thread[0]
+    author = first.get("author") or {}
+    handle = author.get("screen_name", "")
+    article = first.get("article") if isinstance(first.get("article"), dict) else None
+    if article and article.get("title"):
+        title = article["title"]
+    else:
+        first_line = next((ln.strip() for ln in (first.get("text") or "").splitlines() if ln.strip()), "")
+        title = f"@{handle}: {first_line[:100]}" if handle else first_line[:100]
+
+    body = "\n\n---\n\n".join(_format_fx_tweet(tw, idx) for idx, tw in enumerate(thread, 1))
+    truncated = False
+    if len(body) > max_chars:
+        body = body[:max_chars] + "\n\n[...内容过长已截断...]"
+        truncated = True
+
+    return {
+        "url": first.get("url") or url,
+        "title": title,
+        "published_time": first.get("created_at") or "",
+        "meta_description": f"X thread ({len(thread)} post(s)) by @{handle}",
+        "char_count": len(body),
+        "truncated": truncated,
+        "content": body,
+    }
+
+
 def fetch_url(url: str, max_chars: int = 36000) -> dict[str, Any]:
+    if re.search(r"https?://(?:www\.|mobile\.)?(?:x\.com|twitter\.com)/[^/]+/status/\d+", url):
+        return fetch_x_thread(url, max_chars=max_chars)
     ctx = ssl.create_default_context()
     req = urllib.request.Request(
         url,
