@@ -74,6 +74,26 @@
       "status": "skipped",
       "title": "deepagentsBuild long-running agents for complex tasks",
       "updated_at": "2026-12-25T08:33:23.825453Z"
+    },
+    "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6": {
+      "status": "published",
+      "title": "Anthropic 正式发布 Claude Opus 5.6 与 Sonnet 5.6：加量不加价，编码、空间视觉与长程 Agent 全面跃升",
+      "updated_at": "2026-12-25T08:41:37.061259Z"
+    },
+    "https://arxiv.org/abs/2612.13801": {
+      "status": "published",
+      "title": "MiniMax Code 深度解析：面向全系统效率的 Agent Harness 工程（以不到一半 Token 追平 Claude Code）",
+      "updated_at": "2026-12-25T08:41:37.061259Z"
+    },
+    "https://huggingface.co/blog/qwen4-harness-adapters": {
+      "status": "published",
+      "title": "“按高档思考、按低档付费”：Hugging Face 详解 Qwen4 全推理档位 LoRA Harness 适配器训练实战",
+      "updated_at": "2026-12-25T08:41:37.061259Z"
+    },
+    "https://claude.com/resources/articles/building-always-on-agents": {
+      "status": "published",
+      "title": "如何构建常驻型（Always-On）Agent：Anthropic 详解五大核心架构原语",
+      "updated_at": "2026-12-25T08:41:37.061259Z"
     }
   }
 }
