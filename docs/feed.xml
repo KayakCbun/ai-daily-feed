@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"
+     xmlns:content="http://purl.org/rss/1.0/modules/content/"
+     xmlns:dc="http://purl.org/dc/elements/1.1/"
+     xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>AI 每日精译 · AI Daily Feed</title>
+    <link>https://kayakcbun.github.io/ai-daily-feed/</link>
+    <atom:link href="https://kayakcbun.github.io/ai-daily-feed/feed.xml" rel="self" type="application/rss+xml" />
+    <description>每天精选并高质量翻译顶级 AI 厂商博客、开源工程生态、国内头部模型团队与独立研究者的深度文章。</description>
+    <language>zh-CN</language>
+    <lastBuildDate>Fri, 25 Dec 2026 08:24:37 +0000</lastBuildDate>
+
+  </channel>
+</rss>

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI 每日精译 · AI Daily Feed</title>
+  <link rel="alternate" type="application/rss+xml" title="AI 每日精译 · AI Daily Feed" href="./feed.xml" />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --accent: #2563eb;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b1120;
+        --card: #111827;
+        --text: #e2e8f0;
+        --muted: #94a3b8;
+        --border: #1f2937;
+        --accent: #60a5fa;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+    }
+    .wrap { max-width: 820px; margin: 0 auto; padding: 36px 20px 64px; }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 28px;
+    }
+    header h1 { margin: 0 0 6px; font-size: 1.65rem; }
+    header p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+    .rss-btn {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      text-decoration: none;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      white-space: nowrap;
+    }
+    .stats { color: var(--muted); font-size: 0.85rem; margin-bottom: 20px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px 24px;
+      margin-bottom: 18px;
+    }
+    .meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .badge {
+      background: rgba(37, 99, 235, 0.12);
+      color: var(--accent);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.78rem;
+    }
+    .card h2 { margin: 0 0 8px; font-size: 1.25rem; line-height: 1.4; }
+    .card h2 a { color: inherit; text-decoration: none; }
+    .card h2 a:hover { color: var(--accent); }
+    .why { margin: 0 0 12px; color: var(--muted); font-size: 0.95rem; }
+    details summary {
+      cursor: pointer;
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 0.9rem;
+      user-select: none;
+    }
+    .content { margin-top: 16px; }
+    .content img { max-width: 100%; height: auto; border-radius: 8px; }
+    .content pre { overflow-x: auto; color: #0f172a; }
+    .empty {
+      text-align: center;
+      padding: 48px 20px;
+      color: var(--muted);
+      background: var(--card);
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>AI 每日精译 · AI Daily Feed</h1>
+        <p>每天精选并高质量翻译顶级 AI 厂商博客、开源工程生态、国内头部模型团队与独立研究者的深度文章。</p>
+      </div>
+      <a class="rss-btn" href="./feed.xml">订阅 RSS (feed.xml)</a>
+    </header>
+    <div class="stats">已收录近 60 天精选译文 0 篇 · 最后更新：2026-12-25 16:24 CST · RSS 地址：<code>https://kayakcbun.github.io/ai-daily-feed/feed.xml</code></div>
+<div class="empty">暂无已发布文章，等待首次抓取与精译运行。</div>
+  </div>
+</body>
+</html>

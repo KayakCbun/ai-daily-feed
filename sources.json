@@ -1,0 +1,231 @@
+{
+  "feed": {
+    "title": "AI 每日精译 · AI Daily Feed",
+    "description": "每天精选并高质量翻译顶级 AI 厂商博客、开源工程生态、国内头部模型团队与独立研究者的深度文章。",
+    "site_url": "https://kayakcbun.github.io/ai-daily-feed/",
+    "feed_url": "https://kayakcbun.github.io/ai-daily-feed/feed.xml",
+    "language": "zh-CN",
+    "retention_days": 60
+  },
+  "sources": [
+    {
+      "id": "openai-news",
+      "name": "OpenAI News",
+      "category": "顶级模型厂商",
+      "type": "rss",
+      "url": "https://openai.com/news/rss.xml",
+      "language": "en",
+      "enabled": true
+    },
+    {
+      "id": "anthropic-news",
+      "name": "Anthropic News",
+      "category": "顶级模型厂商",
+      "type": "rss",
+      "url": "https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_anthropic_news.xml",
+      "language": "en",
+      "enabled": true
+    },
+    {
+      "id": "anthropic-engineering",
+      "name": "Anthropic Engineering",
+      "category": "顶级模型厂商",
+      "type": "rss",
+      "url": "https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_anthropic_engineering.xml",
+      "language": "en",
+      "enabled": true
+    },
+    {
+      "id": "anthropic-research",
+      "name": "Anthropic Research",
+      "category": "顶级模型厂商",
+      "type": "rss",
+      "url": "https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_anthropic_research.xml",
+      "language": "en",
+      "enabled": true
+    },
+    {
+      "id": "google-deepmind",
+      "name": "Google DeepMind",
+      "category": "顶级模型厂商",
+      "type": "rss",
+      "url": "https://deepmind.google/blog/rss.xml",
+      "language": "en",
+      "enabled": true
+    },
+    {
+      "id": "google-ai-blog",
+      "name": "Google AI Blog",
+      "category": "顶级模型厂商",
+      "type": "rss",
+      "url": "https://blog.google/technology/ai/rss/",
+      "language": "en",
+      "enabled": true
+    },
+    {
+      "id": "meta-engineering-ml",
+      "name": "Meta Engineering (AI/ML)",
+      "category": "顶级模型厂商",
+      "type": "rss",
+      "url": "https://engineering.fb.com/category/ml-applications/feed/",
+      "language": "en",
+      "enabled": true
+    },
+    {
+      "id": "xai-news",
+      "name": "xAI News",
+      "category": "顶级模型厂商",
+      "type": "rss",
+      "url": "https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_xainews.xml",
+      "language": "en",
+      "enabled": true
+    },
+    {
+      "id": "mistral-news",
+      "name": "Mistral AI News",
+      "category": "顶级模型厂商",
+      "type": "html_links",
+      "url": "https://mistral.ai/news/",
+      "link_pattern": "^https://mistral\\.ai/news/[a-z0-9][a-z0-9-]+/?$",
+      "language": "en",
+      "enabled": true
+    },
+    {
+      "id": "huggingface-blog",
+      "name": "Hugging Face Blog",
+      "category": "开源与工程生态",
+      "type": "rss",
+      "url": "https://huggingface.co/blog/feed.xml",
+      "language": "en",
+      "enabled": true
+    },
+    {
+      "id": "cursor-blog",
+      "name": "Cursor Blog",
+      "category": "开源与工程生态",
+      "type": "rss",
+      "url": "https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_cursor.xml",
+      "language": "en",
+      "enabled": true
+    },
+    {
+      "id": "cloudflare-ai",
+      "name": "Cloudflare AI Blog",
+      "category": "开源与工程生态",
+      "type": "rss",
+      "url": "https://blog.cloudflare.com/tag/ai/rss/",
+      "language": "en",
+      "enabled": true
+    },
+    {
+      "id": "vercel-blog",
+      "name": "Vercel Blog",
+      "category": "开源与工程生态",
+      "type": "rss",
+      "url": "https://vercel.com/atom",
+      "language": "en",
+      "enabled": true
+    },
+    {
+      "id": "langchain-blog",
+      "name": "LangChain Blog",
+      "category": "开源与工程生态",
+      "type": "html_links",
+      "url": "https://blog.langchain.com/",
+      "link_pattern": "^https://blog\\.langchain\\.com/[a-z0-9][a-z0-9-]+/?$",
+      "language": "en",
+      "enabled": true
+    },
+    {
+      "id": "vllm-blog",
+      "name": "vLLM Blog",
+      "category": "开源与工程生态",
+      "type": "html_links",
+      "url": "https://blog.vllm.ai/",
+      "link_pattern": "^https://blog\\.vllm\\.ai/202[5-9]/[0-9]{2}/[0-9]{2}/.+",
+      "language": "en",
+      "enabled": true
+    },
+    {
+      "id": "qwen-blog",
+      "name": "Qwen (通义千问) Blog",
+      "category": "国内头部模型团队",
+      "type": "rss",
+      "url": "https://qwenlm.github.io/blog/index.xml",
+      "language": "en",
+      "enabled": true
+    },
+    {
+      "id": "deepseek-releases",
+      "name": "DeepSeek Releases",
+      "category": "国内头部模型团队",
+      "type": "rss",
+      "url": "https://github.com/deepseek-ai/DeepSeek-R1/releases.atom",
+      "language": "en",
+      "enabled": true
+    },
+    {
+      "id": "kimi-releases",
+      "name": "Moonshot Kimi Releases",
+      "category": "国内头部模型团队",
+      "type": "rss",
+      "url": "https://github.com/MoonshotAI/Kimi-K2/releases.atom",
+      "language": "en",
+      "enabled": true
+    },
+    {
+      "id": "zhipu-glm-releases",
+      "name": "Zhipu GLM Releases",
+      "category": "国内头部模型团队",
+      "type": "rss",
+      "url": "https://github.com/zai-org/GLM-4.5/releases.atom",
+      "language": "en",
+      "enabled": true
+    },
+    {
+      "id": "simon-willison",
+      "name": "Simon Willison",
+      "category": "独立研究者",
+      "type": "rss",
+      "url": "https://simonwillison.net/atom/everything/",
+      "language": "en",
+      "enabled": true
+    },
+    {
+      "id": "lilian-weng",
+      "name": "Lilian Weng (Lil'Log)",
+      "category": "独立研究者",
+      "type": "rss",
+      "url": "https://lilianweng.github.io/index.xml",
+      "language": "en",
+      "enabled": true
+    },
+    {
+      "id": "sebastian-raschka",
+      "name": "Sebastian Raschka (Ahead of AI)",
+      "category": "独立研究者",
+      "type": "rss",
+      "url": "https://magazine.sebastianraschka.com/feed",
+      "language": "en",
+      "enabled": true
+    },
+    {
+      "id": "chip-huyen",
+      "name": "Chip Huyen",
+      "category": "独立研究者",
+      "type": "rss",
+      "url": "https://huyenchip.com/feed.xml",
+      "language": "en",
+      "enabled": true
+    },
+    {
+      "id": "ethan-mollick",
+      "name": "Ethan Mollick (One Useful Thing)",
+      "category": "独立研究者",
+      "type": "rss",
+      "url": "https://www.oneusefulthing.org/feed",
+      "language": "en",
+      "enabled": true
+    }
+  ]
+}
