@@ -356,13 +356,15 @@ def load_articles(retention_days: int) -> list[dict[str, Any]]:
         if key in seen_ids:
             continue
         pub_dt = parse_iso_dt(data.get("published_at") or data.get("fetched_date"))
-        if pub_dt < cutoff:
+        fetched_dt = parse_iso_dt(data.get("fetched_date")) if data.get("fetched_date") else pub_dt
+        if max(pub_dt, fetched_dt) < cutoff:
             continue
         seen_ids.add(key)
         data["_pub_dt"] = pub_dt
+        data["_sort_dt"] = max(pub_dt, fetched_dt)
         articles.append(data)
 
-    articles.sort(key=lambda a: a["_pub_dt"], reverse=True)
+    articles.sort(key=lambda a: (a["_sort_dt"], a["_pub_dt"]), reverse=True)
     return articles
 
 

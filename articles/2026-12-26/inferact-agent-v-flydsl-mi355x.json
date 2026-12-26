@@ -1,0 +1,18 @@
+{
+  "id": "inferact-agent-v-flydsl-mi355x",
+  "url": "https://x.com/vllm_project/status/2136375615737786449",
+  "source": "vLLM Project (X.com)",
+  "category": "Agent Harness 与工程",
+  "published_at": "2026-12-25T08:16:53Z",
+  "fetched_date": "2026-12-26",
+  "original_title": "Agent V rewrote vLLM kernels in FlyDSL, matching and clearing GPT-Ada on AMD MI355X",
+  "title_zh": "AI 自主写底层算子的新天花板：Inferact Agent V 用 FlyDSL 重写 vLLM 内核，在 AMD MI355X 上局部反超 OpenAI GPT-Ada",
+  "language": "en",
+  "why_read": "AI 优化 AI 基础设施的标志性节点：就在 OpenAI 用 GPT-Ada 刷出 AMD MI355X 推理上限仅四天后，Inferact 派出自主推理优化 Agent（Agent V）全量重写 vLLM 算子，在原生精度下直接追平并在部分并发档位反超 GPT-Ada 的帕累托前沿。",
+  "takeaways": [
+    "仅在四天前，OpenAI 与 SemiAnalysis 刚展示了 GPT-Ada 在 InferenceX 上把 AMD MI355X 推理性能推到的新高度。",
+    "Inferact 团队派出自研自主推理优化智能体 **Agent V**，基于魔改版 **FlyDSL** 重写了 vLLM 的全部核心算子，并自主执行端到端优化。",
+    "初步 AgentX 基准测试显示：在并发度 `c = 4–48` 区间内、全程保持**原生精度**并通过全部正确性评测的前提下，Agent V 直接追平并在多处超越了 GPT-Ada 的帕累托前沿。"
+  ],
+  "body_markdown": "vLLM 官方账号在 12 月 25 日转发致敬了 Inferact 团队的最新突破——自主推理优化智能体 **Agent V** 在 AMD MI355X GPU 上交出了一份令人震撼的底层算子重写答卷。\n\n> “新的性能天花板，已被打破。” —— Inferact 团队成员 `@benenzhu`\n\n---\n\n## 背景：四天前由 GPT-Ada 刚刚立下的标杆\n\n就在四天前，OpenAI 与 SemiAnalysis 联手发布了最新的 **InferenceX** 评测结果，展示了 OpenAI 的前沿科研/系统优化模型 **GPT-Ada** 能够把 AMD MI355X 的大模型推理性能压榨到何种极限，并划出了一条极具代表性的性能帕累托前沿曲线。\n\n## 突破：Agent V 用 FlyDSL 端到端重写 vLLM 内核\n\n面对这一标杆，Inferact 团队直接让旗下的自主推理优化 Agent —— **Agent V** 接管了整个 vLLM 推理链路优化：\n\n1. **算子全量重写**：基于团队定制改进的 **FlyDSL**（底层 GPU 算子领域专用语言），由 Agent V 自主重写 vLLM 的各个关键内核；\n2. **端到端协同调优**：不止盯着单个 Kernel 的微基准，而是面向完整推理流水线做端到端优化；\n3. **严格守住精度与评测红线**：所有测试均在**原生精度（native precision）**下运行，且完整通过下游质量评测（evals），不靠激进有损量化“作弊”。\n\n## 初步实测结果\n\n根据 `@benenzhu` 公布的早期 **AgentX** 评测数据，在 **并发度 `c = 4` 到 `c = 48`** 的宽广区间内，经 Agent V 重写后的 vLLM 曲线已全面追平 OpenAI GPT-Ada 的帕累托前沿，并在多个并发点上实现反超。\n\nInferact 表示接下来将把完整数据正式提交至 InferenceX 榜单，并公布更多技术细节。这场“OpenAI GPT-Ada vs. Inferact Agent V”在 AMD MI355X 上的隔空交锋，也标志着 **AI 自主编写与优化 GPU 底层算子** 正式进入生产级竞速阶段。"
+}

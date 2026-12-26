@@ -1,0 +1,19 @@
+{
+  "id": "cognition-acquiring-zellic-v12",
+  "url": "https://cognition.com/blog/zellic-joining-cognition",
+  "source": "Cognition (Devin) Blog",
+  "category": "Agent Harness 与工程",
+  "published_at": "2026-12-16T17:00:00Z",
+  "fetched_date": "2026-12-26",
+  "original_title": "Cognition is acquiring Zellic and V12",
+  "title_zh": "Cognition 宣布收购顶级安全团队 Zellic 与自主漏洞 Agent V12：备战“恶意 Agent 集群攻击时代”",
+  "language": "en",
+  "why_read": "AI 安全攻防正式进入 Agent 对抗 Agent 的新阶段：Devin 开发商 Cognition 收购夺得 DEF CON CTF 冠军的 Zellic 及曾自主斩获 250 万美元赏金的漏洞挖掘 Agent V12，全力武装 Devin Security。",
+  "takeaways": [
+    "Cognition 判断未来 6–12 个月企业面临的最紧迫威胁将是网络安全——**成群结队的恶意 AI Agent 将全天候扫描并攻击互联网上的每一个接口与系统**。",
+    "收购标的 **Zellic** 由世界排名第一的 CTF 传奇战队 `perfect blue` 核心成员创立，过去五年深耕最残酷的加密资产攻防战场（今年仅加密领域被盗就超 50 亿美元）。",
+    "旗下自主安全 Agent **V12** 脱胎于 DARPA AI 网络挑战赛研究，战绩惊人：曾全自主挖出价值 1 亿美元资产风险的漏洞并赢得 **250 万美元**（AI Agent 史上最高漏洞赏金），还在 24 小时内攻破 Telegram 消息内应用 RCE、提取 Signal 安全飞地私钥，并在半年内向 Linux 内核、Cloudflare、GitHub 等超 100 家机构披露漏洞。",
+    "Zellic 与 V12 将全面融入 **Devin Security** 与 **Devin Red Teaming**，把世界顶尖白帽与自主漏洞 Agent 的能力交付给企业防守方。"
+  ],
+  "body_markdown": "在未来 6 到 12 个月里，每一家企业面临的最紧迫威胁都将是**网络安全**。我们正急速迈入这样一个世界：成群结队的恶意 AI Agent 永不停歇地扫描并攻击着每一个暴露在外的接口与系统。\n\n为了保护客户与自身的系统安全，Cognition 宣布正式收购世界顶级安全研究机构 **Zellic** 及其自主漏洞挖掘系统 **V12**。\n\n---\n\n## 为什么是 Zellic？从最残酷的“困难模式”走出的黑客军团\n\nCognition 与 Zellic 渊源颇深——我们最早的两位工程师就来自 Zellic，其中一位还是 Zellic 背后传奇战队 **perfect blue** 的成员（曾于 2020、2021、2023 年登顶全球 CTF 榜首，并斩获今年 DEF CON CTF 总冠军）。\n\n过去五年，Zellic 一直在软件界对抗最激烈的加密资产（Crypto）领域实战练兵：那里动辄牵涉数十亿美元资金与国家级攻击者，仅今年被盗资金就超过 50 亿美元。他们的信条简单直接：**只要能在最残酷的困难模式下赢下来，就能在任何战场上获胜**——而过去发生在 Crypto 世界的一切，如今正迅速蔓延至整个互联网。\n\n## V12：全球最强自主漏洞挖掘 Agent 的震撼战绩\n\n脱胎于 DARPA AI Cyber Challenge（AI 网络安全挑战赛）研究的 **V12**，如今已是全球战力最强的自主安全研究智能体之一。Zellic 与 V12 联手创下的公开战绩足以载入安全史册：\n\n- **AI 史上最高漏洞赏金**：V12 **完全自主**发现了一枚危及超 1 亿美元用户资金的严重漏洞，斩获高达 **250 万美元**的漏洞赏金；\n- **Telegram 24 小时破防**：在 Telegram 上线消息内应用不到 24 小时即挖出远程代码执行（RCE）漏洞，并绕过补丁；\n- **攻破 Signal 安全飞地**：成功突破 Signal 的 Secure Enclave 并提取出私钥；\n- **狂挖底层基础设施漏洞**：在微软专为加固 Edge 打造的解释器中连挖 **23 个 RCE 漏洞**；发现多个 Linux 内核本地提权漏洞；并在 Sui 与 Aptos 主网上线前拦截了一枚危及数十亿美元的共享字节码验证器缺陷；\n- **半年覆盖百家巨头**：仅过去六个月，就向 Linux 内核、Cloudflare、Signal、GitHub 等超过 **100 家**顶级机构提交了负责任的漏洞披露。\n\n---\n\n> 从今天起，世界上最强的黑客团队与自主漏洞 Agent，正式站到企业防守阵营中为你工作。\n\n收购完成后，Zellic 团队与 V12 的自主挖掘引擎将直接驱动 **[Devin Security](https://devin.ai/security)** 及 **Devin Red Teaming**，帮助企业在恶意 Agent 蜂拥而至之前，抢先用同等甚至更强的 AI 红队力量筑牢防线。"
+}

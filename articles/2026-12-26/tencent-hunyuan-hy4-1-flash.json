@@ -1,0 +1,19 @@
+{
+  "id": "tencent-hunyuan-hy4-1-flash",
+  "url": "https://x.com/vllm_project/status/2135966844867768485",
+  "source": "vLLM Project / Tencent Hunyuan (X.com)",
+  "category": "国内头部模型团队",
+  "published_at": "2026-12-24T05:12:34Z",
+  "fetched_date": "2026-12-26",
+  "original_title": "Day-0 support for Tencent Hunyuan Hy4.1 Flash in vLLM (OSWorld 2.1: 74.9%)",
+  "title_zh": "腾讯混元开源 Hy4.1 Flash：把 WorkBuddy Harness 搬进强化学习闭环，OSWorld 2.1 冲上 74.9%",
+  "language": "en",
+  "why_read": "国产开源多模态/GUI 操控模型重磅升级：腾讯混元直接将自家 Agent Harness（WorkBuddy）融入强化学习训练闭环，让轻量级的 Hy4.1 Flash 在桌面操控基准 OSWorld 2.1 上暴涨 6.8 个百分点至 74.9%，并实现 vLLM 与 SGLang 首日零延迟支持。",
+  "takeaways": [
+    "核心训练范式亮点：腾讯混元将真实办公 Agent 执行框架 **WorkBuddy Harness** 直接接入强化学习（RL）闭环进行端到端训练。",
+    "Computer Use 能力大幅跃升：在真实操作系统交互基准 **OSWorld 2.1** 上拿到 **74.9%** 的任务成功率，较前代 Hy4 Flash 暴涨 **6.8 个百分点**。",
+    "聚焦高频办公与前端生成：重点强化了 PPT 幻灯片编辑、文档处理与电子表格操作，以及单条提示词生成高质量前端页面、SVG、2D 动画与 Code2Img 的能力。",
+    "彻底开放生态：模型权重已开源于 Hugging Face（`tencent/Hy4.1-flash`）与 GitHub，发布首日即获得 vLLM 与 SGLang 两大推理引擎原生支持。"
+  ],
+  "body_markdown": "腾讯混元正式开源发布 **Hy4.1 Flash**——作为 Hy4 Flash 的重大代际升级版本，它再次印证了 2026 年底大模型训练的核心共识：**把真实的 Agent Harness 直接搬进强化学习闭环里训模型**。\n\n![](https://pbs.twimg.com/media/HaR6hsSbQAETW3v.jpg?name=orig)\n\n---\n\n## 三大核心能力升级\n\n### 1. 桌面操控（Computer Use）：OSWorld 2.1 达到 74.9%\n\n通过在强化学习阶段直接对接 **WorkBuddy Harness**，模型不再只是纸上谈兵地预测文本，而是在真实工具与桌面环境反馈下学习长程操作策略。结果立竿见影：Hy4.1 Flash 在 **OSWorld 2.1** 基准上取得了 **74.9%** 的任务成功率，相比上一代 Hy4 Flash 提升了整整 **6.8 个百分点**。\n\n### 2. 日常办公生产力全面增强\n\n得益于 WorkBuddy 环境中的密集实操训练，Hy4.1 Flash 在真实办公软件交互上显著进化，尤其擅长直接编辑幻灯片（Slides）、处理复杂文档以及操作电子表格。\n\n### 3. 单提示词前端与视觉代码生成\n\n在前端开发场景下，Hy4.1 Flash 只需单条提示词即可生成完成度更高的前端界面，尤其在 **SVG 矢量绘图、2D 动画以及 Code2Img**（用代码精确渲染图形）方面表现突出。\n\n---\n\n## 开源地址与首日部署支持\n\nHy4.1 Flash 现已开放权重下载，并实现 **vLLM** 与 **SGLang** 的 Day-0 首日原生支持，开发者开箱即可本地或私有云部署：\n\n- **Hugging Face 权重**：[tencent/Hy4.1-flash](https://huggingface.co/tencent/Hy4.1-flash)\n- **GitHub 仓库**：[Tencent-Hunyuan/Hy4.1-flash](https://github.com/Tencent-Hunyuan/Hy4.1-flash)"
+}

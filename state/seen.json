@@ -99,6 +99,141 @@
       "status": "published",
       "title": "Claude Code 创始人 2026 年底最新万赞长推：我今天是如何用 Claude Code 的（12 条一线实战心法）",
       "updated_at": "2026-12-25T08:51:50.913972Z"
+    },
+    "https://x.com/vllm_project/status/2136428406824976432": {
+      "status": "published",
+      "title": "vLLM v0.36.0 圣诞重磅发布：1,055 次提交，全面支持 Qwen4 MoE、NVFP4+FP8 混合 KV Cache 与 Rust Anthropic 前端",
+      "updated_at": "2026-12-26T02:19:49.185037Z"
+    },
+    "https://x.com/vllm_project/status/2136375615737786449": {
+      "status": "published",
+      "title": "AI 自主写底层算子的新天花板：Inferact Agent V 用 FlyDSL 重写 vLLM 内核，在 AMD MI355X 上局部反超 OpenAI GPT-Ada",
+      "updated_at": "2026-12-26T02:19:49.185037Z"
+    },
+    "https://vercel.com/changelog/kimi-k3-2-flash-now-available-on-ai-gateway": {
+      "status": "published",
+      "title": "月之暗面首款 Flash 模型 Kimi K3.2 Flash 上线 Vercel AI Gateway：1M 上下文、单价直降 85%+",
+      "updated_at": "2026-12-26T02:19:49.185037Z"
+    },
+    "https://x.com/rasbt/status/2136103602318148023": {
+      "status": "published",
+      "title": "Sebastian Raschka 横评三款最新本地开源大模型：三种截然不同的混合注意力架构与消费级硬件实测",
+      "updated_at": "2026-12-26T02:19:49.185037Z"
+    },
+    "https://x.com/vllm_project/status/2135966844867768485": {
+      "status": "published",
+      "title": "腾讯混元开源 Hy4.1 Flash：把 WorkBuddy Harness 搬进强化学习闭环，OSWorld 2.1 冲上 74.9%",
+      "updated_at": "2026-12-26T02:19:49.185037Z"
+    },
+    "https://x.com/vllm_project/status/2135950609862037546": {
+      "status": "published",
+      "title": "MOBIUS-1 开源（Apache-2.0）：一个冻结核心读一次多模态输入，热插拔六大结构化决策扩展头",
+      "updated_at": "2026-12-26T02:19:49.185037Z"
+    },
+    "https://cognition.com/blog/zellic-joining-cognition": {
+      "status": "published",
+      "title": "Cognition 宣布收购顶级安全团队 Zellic 与自主漏洞 Agent V12：备战“恶意 Agent 集群攻击时代”",
+      "updated_at": "2026-12-26T02:19:49.185037Z"
+    },
+    "https://cognition.com/blog/swe-2-1": {
+      "status": "published",
+      "title": "Cognition 发布 SWE-2.1 与 600 tok/s 极速版：基于 Kimi K3 纯强化学习，长程编码与攻防安全全面跃升",
+      "updated_at": "2026-12-26T02:19:49.185037Z"
+    },
+    "https://manus.im/blog/introducing-manus-2-0": {
+      "status": "published",
+      "title": "Manus 2.0 全面架构拆解：自研 Cascade Agent Harness、专属云电脑、事件驱动自动化与个人智能体应用 Cue",
+      "updated_at": "2026-12-26T02:19:49.185037Z"
+    },
+    "https://x.com/bcherny/status/2136513920458514691": {
+      "status": "skipped",
+      "title": "It’s never been easier to build things. All the small stuff that you always wished existed! ❄️",
+      "updated_at": "2026-12-26T02:19:49.185037Z"
+    },
+    "https://simonwillison.net/2026/Dec/25/pelican-brass-band": {
+      "status": "skipped",
+      "title": "Pelican brass band Christmas carols",
+      "updated_at": "2026-12-26T02:19:49.185037Z"
+    },
+    "https://simonwillison.net/2026/Dec/25/building-datasette-plugins": {
+      "status": "skipped",
+      "title": "How I build and release Datasette plugins (Datasette Advent Day 25)",
+      "updated_at": "2026-12-26T02:19:49.185037Z"
+    },
+    "https://x.com/simonw/status/2136402992245182583": {
+      "status": "skipped",
+      "title": "Hah, First time I've been in a post-credit scene",
+      "updated_at": "2026-12-26T02:19:49.185037Z"
+    },
+    "https://x.com/Alibaba_Qwen/status/2136300288298590266": {
+      "status": "skipped",
+      "title": "Thank you for taking every step with us this year. 🫶 Higher peaks ahead, together we’ll speed! Happy holidays!…",
+      "updated_at": "2026-12-26T02:19:49.185037Z"
+    },
+    "https://x.com/GoogleDeepMind/status/2136144985380864079": {
+      "status": "skipped",
+      "title": "Gemini Helium choreographed a live holiday dance with four tiny bots.",
+      "updated_at": "2026-12-26T02:19:49.185037Z"
+    },
+    "https://x.com/MistralAI/status/2136113685974421903": {
+      "status": "skipped",
+      "title": "Spare a thought for the coding agents who won't get the holidays off.",
+      "updated_at": "2026-12-26T02:19:49.185037Z"
+    },
+    "https://x.com/MiniMax__AI/status/2136083220273766877": {
+      "status": "skipped",
+      "title": "We invited UC Berkeley’s @melissapan, first author of HarnessTax, to sit down with @Ronny_MiniMax from MiniMax…",
+      "updated_at": "2026-12-26T02:19:49.185037Z"
+    },
+    "https://x.com/ManusAI/status/2136069390500303309": {
+      "status": "skipped",
+      "title": "Our Christmas gift to you 🎁",
+      "updated_at": "2026-12-26T02:19:49.185037Z"
+    },
+    "https://cognition.ai/blog/zellic-joining-cognition": {
+      "status": "skipped",
+      "title": "Cognition is acquiring Zellic and V122026.12.16Cognition is acquiring Zellic and V12, bringing the world’s best competitive hackers and autonomous vulnerability research to Devin Security.",
+      "updated_at": "2026-12-26T02:19:49.185037Z"
+    },
+    "https://cognition.ai/blog/cognition-at-78b": {
+      "status": "skipped",
+      "title": "Cognition at $78B: Building and Securing the World’s Software2026.12.03Cognition has raised over $3 billion at a $78 billion valuation, led by Founders Fund, General Catalyst, Lightspeed, Khosla Ventu",
+      "updated_at": "2026-12-26T02:19:49.185037Z"
+    },
+    "https://cognition.ai/blog/swe-2-1": {
+      "status": "skipped",
+      "title": "Introducing SWE-2.12026.11.24We’re releasing SWE-2.1, a major upgrade over SWE-2. Like its predecessor, it is trained with pure reinforcement learning on Kimi K3.",
+      "updated_at": "2026-12-26T02:19:49.185037Z"
+    },
+    "https://manus.im/blog/yuvraj-agarwala-digital-twin-company": {
+      "status": "skipped",
+      "title": "He Built a Company With Manus and Sold It at 16Customer Stories·December 8, 2026",
+      "updated_at": "2026-12-26T02:19:49.185037Z"
+    },
+    "https://manus.im/blog/manus-design-arena-slides": {
+      "status": "skipped",
+      "title": "Manus 2.0 Ranks #1 on DesignArena’s Slides LeaderboardProduct·December 7, 2026",
+      "updated_at": "2026-12-26T02:19:49.185037Z"
+    },
+    "https://factory.ai/news/factory-japan": {
+      "status": "skipped",
+      "title": "Factory Japan",
+      "updated_at": "2026-12-26T02:19:49.185037Z"
+    },
+    "https://factory.ai/news/factory-japan-ja": {
+      "status": "skipped",
+      "title": "Factory Japan Ja",
+      "updated_at": "2026-12-26T02:19:49.185037Z"
+    },
+    "https://factory.ai/news/microsoft-collaboration": {
+      "status": "skipped",
+      "title": "Microsoft Collaboration",
+      "updated_at": "2026-12-26T02:19:49.185037Z"
+    },
+    "https://www.minimax.io/news/minimax-speech-28": {
+      "status": "skipped",
+      "title": "MiniMax Speech 2.8",
+      "updated_at": "2026-12-26T02:19:49.185037Z"
     }
   }
 }

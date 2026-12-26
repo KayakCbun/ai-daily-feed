@@ -1,0 +1,18 @@
+{
+  "id": "vercel-kimi-k3-2-flash-ai-gateway",
+  "url": "https://vercel.com/changelog/kimi-k3-2-flash-now-available-on-ai-gateway",
+  "source": "Vercel Blog",
+  "category": "开源与工程生态",
+  "published_at": "2026-12-25T00:00:00Z",
+  "fetched_date": "2026-12-26",
+  "original_title": "Kimi K3.2 Flash now available on AI Gateway",
+  "title_zh": "月之暗面首款 Flash 模型 Kimi K3.2 Flash 上线 Vercel AI Gateway：1M 上下文、单价直降 85%+",
+  "language": "en",
+  "why_read": "高性价比长程 Agent Worker 的又一强力选择：Kimi 家族首次推出专为高并发低延迟优化的 Flash 模型，保留 100 万 Token 上下文，价格比 K3.1 Pro 便宜超 85%，并可直接接入 Claude Code、Codex 与 Cursor。",
+  "takeaways": [
+    "Kimi 家族首款 Flash 级模型：在编程、推理与 Agentic 任务上保持强劲水准，同时原生支持 **100 万（1M）Token** 超长上下文。",
+    "极致成本优势：每 Token 定价较旗舰 **Kimi K3.1 Pro 降低 85% 以上**，专为文档批处理、信息抽取、实时助手以及多步骤串行消耗巨大的 Browser Use 场景打造。",
+    "无缝接入主流 Coding Agent：开发者通过 Vercel AI Gateway（零加价、支持 BYOK 与零数据留存 ZDR），即可用统一 API Key 在 AI SDK、Claude Code、Codex 与 Cursor 中直接调用 `moonshotai/kimi-k3.2-flash`。"
+  ],
+  "body_markdown": "12 月 25 日，Vercel 宣布月之暗面（Moonshot AI）旗下 **Kimi K3.2 Flash** 正式登陆 Vercel AI Gateway。\n\n作为 Kimi K3 家族中**首款主打速度与极致性价比的 Flash 型号**，它在保留 **100 万（1M）Token** 超长上下文窗口的同时，将单价压低至旗舰版本的零头，非常适合需要大量连续工具调用的现代 Agent 场景。\n\n---\n\n## 核心特性与适用场景\n\n- **单价直降 85%+**：相比旗舰 Kimi K3.1 Pro（仍推荐用于最高难度推理任务），K3.2 Flash 每 Token 成本便宜 **85% 以上**，显著拉低长程多步任务的账单；\n- **1M 超长上下文**：轻松吞下整套文档、代码仓库与长对话轨迹；\n- **瞄准高吞吐与低延迟工作流**：尤其适合大批量文档解析、结构化信息抽取、快速分类、实时对话助手以及单任务往往串联几十步操作的 **Browser Use** 浏览器智能体。\n\n## 在代码与 Coding Agent 中快速接入\n\n通过 Vercel AI SDK 调用只需指定模型名 `moonshotai/kimi-k3.2-flash`：\n\n```ts\nimport { streamText } from 'ai';\n\nconst result = streamText({\n  model: 'moonshotai/kimi-k3.2-flash',\n  prompt: 'Extract the invoice number, date, and total from this text: Invoice #4821, issued March 3, total due $1,240.50.',\n});\n\nfor await (const text of result.textStream) {\n  process.stdout.write(text);\n}\n```\n\n如果想直接在 **Claude Code、Codex 或 Cursor** 等编程 Agent 里切换使用，运行新版 Vercel CLI 一键初始化后选择 `moonshotai/kimi-k3.2-flash` 即可：\n\n```bash\nnpx vercel@latest ai-gateway setup\n```\n\nVercel AI Gateway 直接透传厂商官方原价（不收加价与平台费，亦支持自带密钥 BYOK），并内置多节点自动故障切换、用量与预算追踪、零数据留存（ZDR）与请求链路追踪能力。"
+}

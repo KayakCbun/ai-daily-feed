@@ -1,0 +1,19 @@
+{
+  "id": "vllm-v0-36-0-release",
+  "url": "https://x.com/vllm_project/status/2136428406824976432",
+  "source": "vLLM Project (X.com)",
+  "category": "开源与工程生态",
+  "published_at": "2026-12-25T11:46:39Z",
+  "fetched_date": "2026-12-26",
+  "original_title": "vLLM v0.36.0 holiday release: 1,055 commits from 427 contributors",
+  "title_zh": "vLLM v0.36.0 圣诞重磅发布：1,055 次提交，全面支持 Qwen4 MoE、NVFP4+FP8 混合 KV Cache 与 Rust Anthropic 前端",
+  "language": "en",
+  "why_read": "主流开源推理引擎 vLLM 的年底里程碑版本：不仅第一时间适配 Qwen4 MoE、Molmo3 等新模型，还在 Hopper/ROCm 算子加速、低比特混合 KV Cache、自投机解码与 Rust 原生 Anthropic `/v1/messages` 协议上全面发力。",
+  "takeaways": [
+    "规模空前的社区大版本：汇聚 427 位贡献者的 1,055 次提交（含 107 位新贡献者）。",
+    "前沿模型 Day-0 生态：新增支持 Qwen4 MoE（覆盖 CUDA / ROCm / XPU）、Amazon-FMR Ergo、Molmo3、Cohere Transcribe 2.0、SigLIP2 NaFlex 与 Alpamayo 2 Edge。",
+    "底层内核全面提速：GLM-5.3-Flash 在 Hopper 上端到端提速 12%、Humming WNA16 提速 1.1–3.4 倍、Triton 采样器提速约 3 倍，并上线 Hopper SM90 FA4 原生 FP8-KV 与 ROCm 10.1 Qwen4 FlyDSL 单体内核。",
+    "推理架构演进：引入 NVFP4 + FP8 混合 KV Cache、`--attention-backend CAKE`、ZAYA1.5 自投机解码，以及支持 Anthropic `/v1/messages` 与 P/D 转发的 Rust 前端。"
+  ],
+  "body_markdown": "vLLM 团队在圣诞节当天正式发布了 **vLLM v0.36.0** 节日大版本。本次发版共合入来自 **427 位贡献者的 1,055 次提交**，其中有 107 位是首次参与 vLLM 的新贡献者。\n\n![](https://pbs.twimg.com/media/HaYeTKma8AAqRTh.jpg?name=orig)\n\n---\n\n## 一、新一代多模态与 MoE 模型全面适配\n\nv0.36.0 在模型覆盖面上再次抢占先机，直接支持以下最新开源与多模态架构：\n\n- **Qwen4 MoE**：同步打通 NVIDIA CUDA、AMD ROCm 与 Intel XPU 三大硬件后端；\n- **多模态与语音**：Molmo3、Cohere Transcribe 2.0、SigLIP2 NaFlex；\n- **专用与端侧模型**：Amazon-FMR Ergo、Alpamayo 2 Edge。\n\n## 二、NVIDIA Hopper 与 AMD ROCm 深度算子加速\n\n本次更新在底层 Kernel 优化上投入极大，几乎覆盖了生产推理的每一个热点路径：\n\n- **NVIDIA 侧**：GLM-5.3-Flash 在 Hopper 架构上端到端提速 **12%**（含分组 CuTeDSL MoE 优化）；Humming WNA16 量化推理实现 **1.1–3.4 倍**端到端加速；全新 Triton 采样器提速约 **3 倍**；同时上线 Hopper SM90 FlashAttention-4 原生 FP8-KV 支持。\n- **AMD 侧**：适配 ROCm 10.1 与 PyTorch 2.14，集成 AITER v0.1.31.post1、HiSparse 以及面向 Qwen4 的 FlyDSL 单体融合内核（monokernels）。\n\n## 三、KV Cache、注意力后端与自投机解码\n\n为应对长上下文与高并发 Agent 负载，v0.36.0 引入多项内存与延迟突破：\n\n- **NVFP4 + FP8 混合 KV Cache**：进一步压缩超长上下文显存占用；\n- **全新注意力与扩展接口**：支持 `--attention-backend CAKE`，并为 Intel XPU 带来 `XPU_ATTN` 与可扩展 KV Cache；\n- **ZAYA1.5 自投机解码（Self-Speculative Decoding）**：无需外部草稿模型即可加速生成。\n\n## 四、Rust 前端与工程交付升级\n\n> 面向多 Agent 与 P/D 分离部署的生产能力，正在成为推理引擎的新标配。\n\n- **Rust 前端升级**：原生支持 Anthropic `/v1/messages` 接口与 Prefill/Decode（P/D）分离转发，内置原生 Harmony 解析器、束搜索（Beam Search）以及基于 gRPC 的 KV Cache 事件流（方便外部路由器实时追踪缓存页）。\n- **打包与 CPU 推理**：提供 `cp311-abi3` 跨版本 Wheel 包、锁定 CUDA 发布依赖，并通过 `zentorch` 支持在 AMD Zen CPU 上运行 MXFP4 推理。"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "mobius-1-extensible-decision-model",
+  "url": "https://x.com/vllm_project/status/2135950609862037546",
+  "source": "vLLM Project / SemanticRouter (X.com)",
+  "category": "开源与工程生态",
+  "published_at": "2026-12-24T04:08:04Z",
+  "fetched_date": "2026-12-26",
+  "original_title": "MOBIUS-1: An extensible Apache-2.0 multimodal decision model",
+  "title_zh": "MOBIUS-1 开源（Apache-2.0）：一个冻结核心读一次多模态输入，热插拔六大结构化决策扩展头",
+  "language": "en",
+  "why_read": "面向生产级 AI 路由与 Agent 护栏的新型开源决策模型：由 SemanticRouter 团队打造，一次前向读取即可同时输出带校准概率的多维判断，且新增抽取、校验或定位能力完全不破坏核心预测。",
+  "takeaways": [
+    "一次读取、多重决策：MOBIUS-1 用单个**冻结的多模态主干核心**一次性读取文本、图像、视频或 PDF，并输出带精准概率校准的核心判断。",
+    "真正的可扩展插件化设计：所有新增能力均以独立 Adapter 与任务头挂载在冻结主干之上，接入新功能时**绝对不会漂移或破坏核心决策结果**。",
+    "首发自带六大扩展能力：Extract（结构化抽取）、Span（片段定位）、Verify（事实/合规校验）、Relation（关系识别）、Box（视觉框选）与 Track（目标追踪）。",
+    "完全开放商用：基于 AMD Instinct 算力训练，权重以宽松的 **Apache-2.0** 协议开源于 Hugging Face。"
+  ],
+  "body_markdown": "在多 Agent 与大模型网关架构中，并非每个环节都需要动用昂贵的自回归大语言模型——很多路由、校验、信息抽取与视觉定位任务，更需要一个**极快、概率可校准、且结果确定可控的专用决策模型**。\n\n12 月 24 日，`@XunzhuoLiu` 与 **SemanticRouter** 团队正式开源了 **MOBIUS-1**，并获得了 vLLM 官方团队的重点推荐。\n\n---\n\n## 核心设计：冻结主干 + 零干扰插件头\n\n传统多任务微调模型有一个顽疾：每当你为了新增一项功能（比如增加“引用核验”或“实体抽取”）去继续微调模型时，原有路由或分类任务的精度和概率分布往往会发生不可预测的漂移。\n\n> MOBIUS-1 的解法非常工程化：**将多模态主干核心彻底冻结，一次读取即可复用全部特征表征；任何新能力都通过独立的 Adapter 和输出头外挂上去。**\n\n这意味着：\n\n1. **单次前向、多维输出**：同一份文本、图片、视频或 PDF 输入只需送入主干编码一次，即可同时回答多个核心决策问题并给出经过校准的概率值；\n2. **能力热插拔、零回归风险**：无论是新增信息抽取还是答案核验，都不会改变冻结核心原本的输出分布，非常适合需要长期迭代的线上路由网关与安全护栏。\n\n## 首发六大扩展能力\n\nMOBIUS-1 首发即在统一核心上提供了六项高频工程扩展：\n\n- **Extract**：结构化字段抽取；\n- **Span**：文本精准片段定位；\n- **Verify**：事实与规则一致性核验；\n- **Relation**：实体关系识别；\n- **Box**：图像目标边界框定位；\n- **Track**：视频/多帧目标追踪。\n\n该模型基于 AMD Instinct 集群训练完成，权重已以 **Apache-2.0** 宽松协议开源发布至 Hugging Face，可直接集成进 SemanticRouter 与 vLLM 推理服务体系中。"
+}

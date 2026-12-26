@@ -1,0 +1,18 @@
+{
+  "id": "rasbt-three-local-open-llms-attention",
+  "url": "https://x.com/rasbt/status/2136103602318148023",
+  "source": "Sebastian Raschka (X.com)",
+  "category": "独立研究者",
+  "published_at": "2026-12-24T14:16:00Z",
+  "fetched_date": "2026-12-26",
+  "original_title": "Comparing 3 recent local open-weight LLMs and their 3 distinct attention paradigms",
+  "title_zh": "Sebastian Raschka 横评三款最新本地开源大模型：三种截然不同的混合注意力架构与消费级硬件实测",
+  "language": "en",
+  "why_read": "知名架构研究者 Sebastian Raschka 一针见血地对比了近期最火的三款本地可跑开源大模型——Nemotron、Qwen4 与 Muse Glimmer——揭示了后 Transformer 时代三种分道扬镳的混合注意力路线，以及它们在 llama.cpp 上的真实体验。",
+  "takeaways": [
+    "近期涌现的三款开源权重模型在普通硬件（如 DGX Spark）上都能流畅运行，其中 Muse 在 AutomationBench-AA、DeepSWE 1.1 等基准上甚至超越了不久前的闭源前沿模型 Fable 5。",
+    "最值得关注的是三者走了**三种完全不同的混合注意力架构路线**：Nemotron（Mamba-2 + 全局注意力）、Qwen4（Gated DeltaNet + 稀疏注意力）、Muse Glimmer（滑动窗口 + 全局注意力）。",
+    "虽然榜单跑分与真实日常手感仍是两回事，但在 `llama.cpp` 实测下三者都已足够好用，相比去年实现了肉眼可见的代际飞跃，配合 2–4 bit 量化与 KV Cache 量化还能进一步提速。"
+  ],
+  "body_markdown": "著名大模型研究者 Sebastian Raschka 在 12 月 24 日分享了一篇干货十足的圣诞技术速评：近几周开源社区连续迎来三款能在本地消费级/桌面级硬件上顺畅运行的高水准开源权重模型——**Nemotron**、**Qwen4** 与 **Muse Glimmer**。\n\n更令人惊叹的是它们的实力进步幅度：例如 **Muse** 在 AutomationBench-AA、DeepSWE 1.1 等硬核评测上，甚至已经反超不久前还高高在上的前沿模型 Fable 5。\n\n![](https://pbs.twimg.com/media/HaRcZuJWEAAU4OI.jpg?name=orig)\n\n---\n\n## 三种截然不同的混合注意力范式\n\n如果把这三款模型的底层架构并排摊开，你会发现开源界早已走出“清一色标准密集 Transformer”的时代，正在三条不同的高效注意力路径上百花齐放：\n\n| 模型 | 混合架构配方 | 核心技术路线 |\n| --- | --- | --- |\n| **Nemotron** | 23 层 Mamba-2 + 6 层全局注意力 | 状态空间模型（SSM）混合路线 |\n| **Qwen4** | 30 层 Gated DeltaNet + 10 层稀疏注意力 | 门控线性注意力 + 稀疏注意力混合路线 |\n| **Muse Glimmer** | 39 层滑动窗口注意力 + 13 层全局注意力 | 局部滑动窗口 + 全局注意力交替路线 |\n\n> 三条技术路径殊途同归：都在用绝大多数的“低复杂度线性/局部层”承担常规信息混合，只保留约四分之一左右的“全局/稀疏层”负责长程检索与精准推理。\n\n## 本地硬件实测与日常体验\n\nSebastian Raschka 在自己的 **DGX Spark** 桌面设备上使用 `llama.cpp` 对三款模型做了横向速度与实用性测试。\n\n他强调，虽然基准测试分数和日常真实使用体验往往不是一回事，但三款模型的实际手感都相当扎实——相比一年前的本地模型已经是一次巨大飞跃。如果进一步结合主权重 4-bit 降至 2-bit 量化以及 KV Cache 量化等工程技巧，生成速度还能再上一个台阶。\n\n核心结论非常清晰：**无需昂贵的企业级多卡机架，普通个人开发者在非发烧级桌面硬件上，如今已经可以跑起真正具备实战生产力的开源前沿大模型。**"
+}
