@@ -234,6 +234,91 @@
       "status": "skipped",
       "title": "MiniMax Speech 2.8",
       "updated_at": "2026-12-26T02:19:49.185037Z"
+    },
+    "https://x.com/addyosmani/status/2136723307953262903": {
+      "status": "published",
+      "title": "如何把更大块、长程的工程任务交给 Claude Code：12 条验证闭环与云端协作实战指南",
+      "updated_at": "2026-12-27T00:06:35.906963Z"
+    },
+    "https://simonwillison.net/2026/Dec/26/sholto-douglas": {
+      "status": "published",
+      "title": "当最强模型变得“规则偏执”：Anthropic 研究员回应 Opus 5.6 静默删改科研数据风波与 METR 评估",
+      "updated_at": "2026-12-27T00:06:35.906963Z"
+    },
+    "https://factory.com/news/security-factory": {
+      "status": "published",
+      "title": "Factory 发布 CVE Remediation：用持久化 Workstreams 把安全告警直接变成“可验证合并”的补丁 PR",
+      "updated_at": "2026-12-27T00:06:35.906963Z"
+    },
+    "https://manus.im/blog/how-we-built-a-data-agent": {
+      "status": "published",
+      "title": "4 人团队 1 周搭出每周服务 40+ 人的内部 Data Agent：Manus 数据团队工程实践复盘",
+      "updated_at": "2026-12-27T00:06:35.906963Z"
+    },
+    "https://factory.com/news/user-groups": {
+      "status": "published",
+      "title": "企业级 Agent 平台如何做精细化配额与模型权限治理？Factory 推出基于 IdP 同步的 User Groups 架构",
+      "updated_at": "2026-12-27T00:06:35.906963Z"
+    },
+    "https://cognition.com/blog/swe-2-flash": {
+      "status": "published",
+      "title": "Cognition 发布 SWE-2 Flash：基于 276B-A12B 基座引入“Mid-Training + RL”配方，200 tok/s 且成本降至五分之一",
+      "updated_at": "2026-12-27T00:06:35.906963Z"
+    },
+    "https://cognition.com/blog/practical-guide-to-security-november-2026": {
+      "status": "published",
+      "title": "从 63.4 亿美元盗窃案到 Cursor 扩展投毒：AI 时代研发与企业安全实战加固指南",
+      "updated_at": "2026-12-27T00:06:35.906963Z"
+    },
+    "https://manus.im/blog/rebuilding-manus-with-manus": {
+      "status": "published",
+      "title": "Manus CPO 深度复盘：当研发、产品与市场全员默认与 Agent 并肩工作，什么彻底变了，又踩爆了哪些坑？",
+      "updated_at": "2026-12-27T00:06:35.906963Z"
+    },
+    "https://x.com/simonw/status/2136490269990396083": {
+      "status": "skipped",
+      "title": "Merry Christmas! I had Claude make this 3D animated scene of a pelican brass band playing classic Christmas ca…",
+      "updated_at": "2026-12-27T00:06:35.906963Z"
+    },
+    "https://simonwillison.net/2026/Dec/25/datasette-sparklines": {
+      "status": "skipped",
+      "title": "datasette-sparklines 0.1",
+      "updated_at": "2026-12-27T00:06:35.906963Z"
+    },
+    "https://cognition.ai/blog/swe-2-flash": {
+      "status": "skipped",
+      "title": "Introducing SWE-2 Flash2026.11.04We’re introducing SWE-2 Flash, a fully American coding model that sets a new bar for intelligence at low cost and high speed.",
+      "updated_at": "2026-12-27T00:06:35.906963Z"
+    },
+    "https://cognition.ai/blog/practical-guide-to-security-november-2026": {
+      "status": "skipped",
+      "title": "A Practical Guide to Security in November 20262026.11.03The security best practices we’ve known about for years still work. Here’s a recap of recent incidents and a practical guide you can use to step",
+      "updated_at": "2026-12-27T00:06:35.906963Z"
+    },
+    "https://cognition.ai/blog/corridor-joining-cognition": {
+      "status": "skipped",
+      "title": "Corridor is Joining Cognition2026.10.28Corridor is joining Cognition, where we’ll be taking Devin Security to the next level.",
+      "updated_at": "2026-12-27T00:06:35.906963Z"
+    },
+    "https://factory.ai/news/cyber-defense-network": {
+      "status": "skipped",
+      "title": "Cyber Defense Network",
+      "updated_at": "2026-12-27T00:06:35.906963Z"
+    },
+    "https://factory.ai/news/security-factory": {
+      "status": "skipped",
+      "title": "Security Factory",
+      "updated_at": "2026-12-27T00:06:35.906963Z"
+    },
+    "https://factory.ai/news/user-groups": {
+      "status": "skipped",
+      "title": "User Groups",
+      "updated_at": "2026-12-27T00:06:35.906963Z"
+    },
+    "https://manus.im/blog/manus-joins-godot-foundation": {
+      "status": "skipped",
+      "title": "Manus Joins the Godot Foundation as a Platinum SponsorCompany·November 16, 2026",
+      "updated_at": "2026-12-27T00:06:35.906963Z"
     }
   }
 }
