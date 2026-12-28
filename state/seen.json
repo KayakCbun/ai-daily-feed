@@ -319,6 +319,81 @@
       "status": "skipped",
       "title": "Manus Joins the Godot Foundation as a Platinum SponsorCompany·November 16, 2026",
       "updated_at": "2026-12-27T00:06:35.906963Z"
+    },
+    "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini": {
+      "status": "published",
+      "title": "Google DeepMind 为 Gemini 上线专用密码分析安全护栏：严防破解主流加密体系，同时保留防御与科研通道",
+      "updated_at": "2026-12-28T00:04:41.945325Z"
+    },
+    "https://lucumr.pocoo.org/2026/12/27/endings-and-beginnings": {
+      "status": "published",
+      "title": "终结与新生：Armin Ronacher 的 2026 年 Agentic Engineering 年终长文与开源社区之问",
+      "updated_at": "2026-12-28T00:04:41.945325Z"
+    },
+    "https://x.com/bcherny/status/2136982002243101156": {
+      "status": "published",
+      "title": "Claude Code 之父 Boris Cherny 分享遗留代码库实战 Prompt：让 Agent 翻查历史 Bug 自动构建 CI 护栏，跑一晚拦下 30%-40% 回归故障",
+      "updated_at": "2026-12-28T00:04:41.945325Z"
+    },
+    "https://vercel.com/changelog/auto-routing-now-available-on-ai-gateway": {
+      "status": "published",
+      "title": "Vercel AI Gateway 上线 Auto Routing：引入“缓存感知 + 会话亲和性”智能路由，兼顾 Coding Agent 成本与 Prompt Cache 命中率",
+      "updated_at": "2026-12-28T00:04:41.945325Z"
+    },
+    "https://cognition.com/blog/devin-security": {
+      "status": "published",
+      "title": "Cognition 升级 Devin Security：以动态威胁模型驱动 Claude Mythos 深度扫描，用数千台并行云端虚拟机实现漏洞闭环修复",
+      "updated_at": "2026-12-28T00:04:41.945325Z"
+    },
+    "https://x.com/rasbt/status/2137203059608416596": {
+      "status": "skipped",
+      "title": "What a year!",
+      "updated_at": "2026-12-28T00:04:41.945325Z"
+    },
+    "https://simonwillison.net/2026/Dec/27/git-repos-static": {
+      "status": "skipped",
+      "title": "Publishing Git repos with a static site generator",
+      "updated_at": "2026-12-28T00:04:41.945325Z"
+    },
+    "https://simonwillison.net/2026/Dec/27/endings-and-beginnings": {
+      "status": "skipped",
+      "title": "Endings and Beginnings",
+      "updated_at": "2026-12-28T00:04:41.945325Z"
+    },
+    "https://simonwillison.net/2026/Dec/27/hn-51072289": {
+      "status": "skipped",
+      "title": "You Can't Force People to Fix Things: An Interview with Colin Percival",
+      "updated_at": "2026-12-28T00:04:41.945325Z"
+    },
+    "https://cognition.ai/blog/devin-security": {
+      "status": "skipped",
+      "title": "Devin Security: Find and fix your most dangerous vulnerabilities2026.10.26A major upgrade to Devin Security, with deep scans powered by frontier cyber models, and hundreds of millions of dollars in De",
+      "updated_at": "2026-12-28T00:04:41.945325Z"
+    },
+    "https://cognition.ai/blog/building-in-london": {
+      "status": "skipped",
+      "title": "Building in London2026.10.22With our UK team expanding by more than 200% in six months, we’ve opened a new office at The Gilbert in Finsbury Square and brought in senior leaders to work with customers",
+      "updated_at": "2026-12-28T00:04:41.945325Z"
+    },
+    "https://manus.im/blog/circa-builds-customer-story": {
+      "status": "skipped",
+      "title": "How This Boston Startup Is Giving Demolition Waste a Second LifeCustomer Stories·October 13, 2026",
+      "updated_at": "2026-12-28T00:04:41.945325Z"
+    },
+    "https://manus.im/blog/manus-partners-oppo": {
+      "status": "skipped",
+      "title": "Manus Partners with OPPO to Bring Agentic AI Experiences to SmartphonesCompany·October 13, 2026",
+      "updated_at": "2026-12-28T00:04:41.945325Z"
+    },
+    "https://factory.ai/news/humanlayer": {
+      "status": "skipped",
+      "title": "Humanlayer",
+      "updated_at": "2026-12-28T00:04:41.945325Z"
+    },
+    "https://factory.ai/news/typedef": {
+      "status": "skipped",
+      "title": "Typedef",
+      "updated_at": "2026-12-28T00:04:41.945325Z"
     }
   }
 }

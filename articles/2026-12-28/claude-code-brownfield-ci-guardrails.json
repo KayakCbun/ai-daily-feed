@@ -1,0 +1,19 @@
+{
+  "id": "claude-code-brownfield-ci-guardrails",
+  "url": "https://x.com/bcherny/status/2136982002243101156",
+  "source": "Boris Cherny / Claude Code (X.com)",
+  "category": "Agent Harness 与工程",
+  "published_at": "2026-12-27T00:26:27Z",
+  "fetched_date": "2026-12-28",
+  "original_title": "A fun prompt to try on large brownfield codebases",
+  "title_zh": "Claude Code 之父 Boris Cherny 分享遗留代码库实战 Prompt：让 Agent 翻查历史 Bug 自动构建 CI 护栏，跑一晚拦下 30%-40% 回归故障",
+  "language": "en",
+  "why_read": "Claude Code 创建者 Boris Cherny 在 X.com 分享了一招针对大型遗留代码库（Brownfield）的高杠杆 Agent 用法：不再让 AI 只修眼前的单点 Bug，而是让它检索全部历史 Bug 与回归记录，通过爬坡式迭代自动写出类型与 Lint 等 CI 防线——在 Claude Code 自身仓库跑一晚上就能覆盖 30%–40% 的历史故障。",
+  "takeaways": [
+    "**核心理念升级（Tip #12）**：随着 Opus 5.6 等前沿模型能力每几个月跨代跃升，不要再用早期小任务的思维限制 Agent——把“修一个测试/Bug”升级为“让全部检查保持绿灯、重构整个子系统”。",
+    "**遗留代码库“历史 Bug 转 CI 护栏”Prompt**：让 Agent 遍览所有历史 Bug 与回归记录，优先用**静态类型（Types）和 Lint 规则**实现简单稳健的 CI 检查，以防止同类问题在代码演进中复发，并持续爬坡优化直至覆盖 90% 历史故障。",
+    "**真实内部战绩**：Boris 实测该 Prompt 在 Claude Code 自身代码库上挂机运行一晚，虽然距离 90% 上限仍有差距，但已经**轻松构建出能拦截 30%–40% 历史故障的防线**。",
+    "**三条高杠杆“大目标 Prompt”清单**：Vivian Cromwell 同步总结了另外三个值得直接丢给 Agent 的高目标指令——全量 CI 守绿（仅需人工介入时才呼叫）、全站页面加载压入 1 秒内、逐行核对并修复所有与代码脱节的仓库文档。"
+  ],
+  "body_markdown": "在大型遗留代码库（Brownfield Codebases）中，单纯让 Coding Agent 修一两个眼前的 Bug 往往只是治标不治本。\n\n12 月 27 日，Claude Code 创建者 **Boris Cherny**（[@bcherny](https://x.com/bcherny/status/2136982002243101156)）在 X.com 上推荐了一条专门针对大型存量项目的实战 Prompt（阅读量超 30 万），串联起他此前提出的“向 Claude 提出更大胆需求（Bigger Asks）”系列最佳实践。\n\n---\n\n## 一、核心 Prompt：翻查历史故障，为代码库装上“CI 免疫系统”\n\nBoris Cherny 在回复中给出了这条可以直接复用的 Prompt 模板（他称之为 **1b** 版本）：\n\n```text\nLook at every past bug and regression, and implement the ci checks that would have prevented them. Prefer simple checks like using types and lint rules where possible. Make sure your fixes are robust and won’t quickly regress as the codebase evolves. Hill climb until you find the guardrails that would have prevented 90% of past breakages.\n```\n\n这段指令的关键设计在于四个约束：\n\n1. **全量历史溯源**：不止看当前 Issue，而是扫描过往所有 Bug 与回归事故（Regressions）；\n2. **偏好低成本确定性防线**：优先采用**类型约束（Types）**和 **Lint 规则**这类简单、确定性强的静态检查，而不是脆弱复杂的启发式脚本；\n3. **抗演进漂移**：明确要求规则必须健壮，不会随着代码库后续演进而迅速失效；\n4. **爬坡式（Hill Climb）目标上限**：设定“拦截 90% 历史故障”的极高目标，驱动 Agent 持续迭代挖掘防线。\n\n> **Claude Code 内部实测战绩**：Boris 坦言，Claude 要冲到 90% 的拦截率确实很难，但在 **Claude Code 自己的代码库**上跑了一整晚后，它极其轻松地补齐了足以**提前拦下 30%–40% 历史故障**的 CI 护栏。\n\n---\n\n## 二、源起：用“更大胆的需求（Bigger Asks）”压榨模型上限\n\n这条 Prompt 源自社区对 Boris Cherny 此前《Claude Code 实战第 12 条建议》（[@bcherny/status/2135821804933611812](https://x.com/bcherny/status/2135821804933611812)）的延伸讨论。\n\nBoris 指出，很多人至今仍用刚接触大模型时的习惯去使唤 Claude，却忽略了模型每隔几个月就会迎来一次能力跃迁——今天 **Opus 5.6** 能胜任的工作量级，与当年的 Opus 4 已不可同日而语：\n\n> “下次给 Claude 提需求时，试着把目标再放大一个量级：别让它只修一个测试，让它把所有测试修好并持续保持绿灯；别让它只修一个 Bug，让它直接盯住你的用户反馈队列，逐个复现、修复并验证；别让它只写一个小模块，让它设计并搭建整套系统，只在关键架构决策点拉你拍板。”\n\n如果现阶段模型还啃不下某个大目标，记下来，过一两个月换上新模型再试一次，往往会有惊喜。\n\n---\n\n## 三、延伸清单：另外三条值得复制的“高目标 Prompt”\n\n在引发 Boris 回复的原帖中，工程管理者 **Vivian Cromwell**（[@viviancromwell](https://x.com/viviancromwell/status/2136634784550093103)）也分享了三条适合在大型项目里直接下达给 Coding Agent 的高杠杆指令：\n\n1. **无人值守守绿 CI**：*“让所有检查保持绿灯（Keep every check green），只有在确实需要人类拍板时才叫我。”*\n2. **端到端性能基线锁定**：*“让站点上的每一个页面加载时间都降到 1 秒以内，并确保它一直保持在这个水位。”*\n3. **文档与代码对齐巡检**：*“通读仓库里的每一份文档，把所有已经和当前代码实现不一致的地方逐行修好。”*\n\n对于拥有大量历史包袱的 Brownfield 项目而言，这类“把单次修复转化为长效护栏与系统巡检”的用法，正是释放长程 Agent 复利价值的典型范式。"
+}

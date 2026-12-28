@@ -1,0 +1,19 @@
+{
+  "id": "deepmind-cryptanalysis-safeguards",
+  "url": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/",
+  "source": "Google DeepMind",
+  "category": "顶级模型厂商",
+  "published_at": "2026-12-27T14:50:31Z",
+  "fetched_date": "2026-12-28",
+  "original_title": "Dedicated cryptanalysis safeguards for Gemini",
+  "title_zh": "Google DeepMind 为 Gemini 上线专用密码分析安全护栏：严防破解主流加密体系，同时保留防御与科研通道",
+  "language": "en",
+  "why_read": "随着 AI 在密码分析领域的攻击能力快速演进，Google DeepMind 率先在最新 Gemini 模型（Carbon 与 Neon）上部署专用密码分析安全护栏，明确划清“恶意削弱加密强度”与“后量子迁移、安全审计及形式化证明”的边界。",
+  "takeaways": [
+    "**最新模型率先落地**：Google DeepMind 已在最新的 **Gemini 模型（目前为 Carbon 与 Neon）** 上陆续部署专用安全护栏，并在《生成式 AI 禁止使用政策》中明确禁止利用模型降低主流加密方案的安全性。",
+    "**三大精准拦截边界**：新护栏重点阻止三类高风险行为——破解广泛使用的加密方案、削弱密码学底层的困难性假设（hardness assumptions），以及以危害密码学安全的方式缩小计算复杂性类之间的差距。",
+    "**直面 AI 加速破译风险**：继今年 12 月 2 日美国 NSA、CISA 与 ONCD 联合发布加速向后量子加密（Post-Quantum Cryptography）迁移的警告后，DeepMind 已与另外七家 AI 实验室及互联网企业联合承诺推进该转型。",
+    "**兼顾防御工程与学术科研**：新护栏经过精细调优以减少误拒（False Positives），安全防御人员仍可正常用 Gemini 迁移后量子代码、开展系统安全审计，学术界也可继续借助其学习密码学教材或进行如 AlphaProof Code 验证 Signal 协议之类的数学证明研究。"
+  ],
+  "body_markdown": "现代密码学是整个互联网安全的基石，守护着从个人隐私通信、金融交易系统到软件更新与云基础设施的一切数字命脉。\n\n然而，密码分析（Cryptanalysis，即研究针对加密方案攻击方法的学科）领域的最新进展表明，面对掌握 AI 或量子计算能力的攻击者，部分广泛部署的加密算法已不再像过去认为的那样牢不可破。**尤其是 AI 在密码分析中的应用，正在急剧加速主流加密体系被攻破的风险。**\n\n---\n\n## 一、政策收紧：响应后量子迁移预警，明确划定禁用红线\n\n本月初的行业动态进一步印证了这一紧迫性。12 月 2 日，美国国家安全局（NSA）、网络安全和基础设施安全局（CISA）与国家网络总监办公室（ONCD）联合发布安全通告，敦促各方加速向**后量子加密（Post-Quantum Cryptography）**迁移。\n\n随后，Google DeepMind 与另外七家 AI 实验室及互联网公司共同签署了[公开承诺](https://blog.google/innovation-and-ai/technology/safety-security/post-quantum-cryptography-statement/)，全力支持这一关键技术过渡。\n\n在与安全防御专家深入沟通并与美国政府部门协同后，DeepMind 延续此前在网络攻击及 CBRN（化学、生物、放射与核）滥用风险上的治理框架，宣布更新《生成式 AI 禁止使用政策》（Generative AI Prohibited Use Policy），**更加明确地禁止使用旗下模型削弱主流密码体系的安全性**。\n\n---\n\n## 二、技术落地：在 Carbon 与 Neon 上部署专用护栏\n\n配合这一政策更新，DeepMind 已开始在最新的 Gemini 模型（**目前包括 Carbon 与 Neon**）中上线专用安全护栏。\n\n这些护栏的核心拦截目标非常清晰，主要针对以下三类请求：\n\n1. **直接破解**：利用 Gemini 攻破当前广泛使用的加密方案；\n2. **削弱假设**：尝试破坏支撑密码学安全性的底层困难性假设（hardness assumptions）；\n3. **复杂度越界**：以影响密码学安全性的方式，缩小计算复杂性类（computational complexity classes）之间的差距。\n\n> AI 驱动的密码分析能力进步飞快，模型护栏必须在威胁演变为大规模现实攻击之前完成前置布防。\n\n---\n\n## 三、两用能力平衡：不伤及正常防御开发与学术研究\n\nDeepMind 强调，开发者与安全研究人员对 Gemini 的持续稳定访问至关重要。因此，团队在设计这套护栏时极力降低了对防御性安全、教育及基础科学研究的影响，预计**仅极少数高度特定的请求会触发拦截**。\n\n具体而言，以下合法与防御性场景均不受影响：\n\n- **防御工程与代码迁移**：网络安全防御人员依然可以正常使用 Gemini 将现有代码库迁移至后量子加密标准，或借助加密库加固软件系统；\n- **系统级安全运维**：常规安全审查、以增强安全性为目标的系统重构，以及各类防御性安全运营（Defensive Security Operations）均可照常推进；\n- **教育与形式化数学研究**：Gemini 将继续支持密码学与密码分析算法的教材学习与教学问答，并辅助生成与校验数学证明——例如此前 DeepMind 团队使用 **[AlphaProof Code](https://deepmind.google/blog/introducing-alphaproof-code/) 对 Signal 协议进行形式化验证**的工作，以及更广泛的数学与科学探索。\n\n当然，针对密码分析这类典型的**军民两用/攻防两用（dual-use）**技术，基于 AI 的护栏偶尔仍可能出现不必要的误拒（false positives）。DeepMind 表示将持续迭代优化护栏精度，并继续通过 [Fairwind Program](https://deepmind.google/fairwind-program/) 与全球网络防御社区合作，全面提升软件生态的整体安全水位。"
+}
