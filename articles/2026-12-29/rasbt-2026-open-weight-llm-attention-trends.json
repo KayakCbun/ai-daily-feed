@@ -1,0 +1,19 @@
+{
+  "id": "rasbt-2026-open-weight-llm-attention-trends",
+  "url": "https://x.com/rasbt/status/2137562319932498005",
+  "source": "Sebastian Raschka (X.com)",
+  "category": "独立研究者",
+  "published_at": "2026-12-28T14:52:25Z",
+  "fetched_date": "2026-12-29",
+  "original_title": "Analyzing all 102 open-weight LLM releases in 2026: GQA, MLA, and Recurrent Hybrids",
+  "title_zh": "2026 年 102 款开源大模型架构全景复盘：GQA 仍是基本盘，前沿大尺寸模型加速倒向 MLA 与混合循环架构",
+  "language": "en",
+  "why_read": "著名架构研究者 Sebastian Raschka 对 2026 全年发布的 102 款开源权重 LLM 进行了横向解剖，用一张图看清注意力机制演进的三分天下格局：GQA 守住中小模型默认席位，MLA 主导超大规模前沿模型，而混合循环架构则正从端侧向上攻入旗舰阵营。",
+  "takeaways": [
+    "**年度样本量达 102 款开源权重模型**：2026 年开源模型社区迎来爆发式迭代，Sebastian Raschka 统计汇总了全年 102 个开源权重 LLM 发布后的核心注意力选型规律。",
+    "**GQA 依然是应用最广的基准选择**：分组查询注意力（Grouped-Query Attention）仍是中小参数规模 LLM 的绝对默认配置，并在许多大型前沿模型（尤其是新锐厂商的模型）中保持高普及率。",
+    "**MLA 成为超大前沿模型的新主流**：多头潜在注意力（Multi-Head Latent Attention）因显著降低长上下文 KV Cache 内存带宽与存储开销，正越来越成为**最大规模前沿模型**的首选方案。",
+    "**混合循环架构（Recurrent Hybrids）双线渗透**：线性/状态空间循环层与注意力的混合方案不仅在中小规模高效模型中极受欢迎，也开始向前沿大模型渗透——且在超大规模模型中通常**与 MLA 结合使用**。"
+  ],
+  "body_markdown": "2026 年即将收官，著名大模型技术作家与研究者 **Sebastian Raschka** 在 X 平台上发布了他对**全年 102 款开源权重（Open-weight）大语言模型**的系统性架构梳理。\n\n在密集型标准 Transformer 早已不是唯一解的今天，开源模型在**注意力机制（Attention）与序列建模原语**的选型上，已经分化出三条非常清晰的演进轨迹。\n\n![](https://pbs.twimg.com/media/HaolhETXEAAJ5Df.jpg?name=orig)\n\n---\n\n## 三大注意力路线：各占山头的 2026 格局\n\n通过对 2026 年全部 102 次主流开源权重发布的统计分析，Sebastian Raschka 总结出以下三点核心趋势：\n\n1. **GQA（Grouped-Query Attention）仍是最大公约数**\n   在中小尺寸开源模型中，GQA 依然是当之无愧的**默认标准配置**；同时在大型前沿模型阵营里（特别是来自较新入局团队的模型），GQA 也依然拥有极高采用率，胜在工程成熟、生态工具链支持最完善。\n\n2. **MLA（Multi-Head Latent Attention）加速统治超大前沿模型**\n   随着旗舰模型参数与上下文长度不断攀升，能够把 KV Cache 压缩进低维潜在向量的 **MLA**，正越来越多地成为**最大规模前沿模型的首选注意力方案**。\n\n3. **混合循环架构（Recurrent Hybrids）正自下而上攻入旗舰阵营**\n   将 SSM / 线性注意力等循环结构与传统注意力交替混搭的方案，在中小参数 LLM 中已十分普及；更值得注意的是，它也开始在前沿大尺寸模型中加速获得青睐——而且**前沿模型在引入循环混合层时，往往会选择与 MLA 搭配组合**，把长序列推理的显存与计算压缩到极致。\n\n---\n\n## 2026 开源 LLM 的爆发式密度\n\n在引用的前序统计帖中，Sebastian Raschka 感叹了 2026 年开源社区惊人的发布节奏——全年共有 **102 款开源权重 LLM** 接连登场，这也意味着更详尽的年度架构深度综述报告（完整拆解稀疏 MoE、混合注意力与规范化演进）即将正式发布。\n\n![](https://pbs.twimg.com/media/HajeutlWAAAz6dr.jpg?name=orig)"
+}

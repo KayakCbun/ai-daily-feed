@@ -394,6 +394,31 @@
       "status": "skipped",
       "title": "Typedef",
       "updated_at": "2026-12-28T00:04:41.945325Z"
+    },
+    "https://x.com/vllm_project/status/2137664740688351709": {
+      "status": "published",
+      "title": "权重开源前抢先看：MiniMax M4 落地 vLLM 与 GB300 NVL72，2.74T MoE 单流飙至 900 tok/s、960 并发仍保 136 tok/s",
+      "updated_at": "2026-12-29T00:03:25.800467Z"
+    },
+    "https://x.com/OpenAIDevs/status/2137619257206976604": {
+      "status": "published",
+      "title": "OpenAI 推出 Codex Cloud iOS 实时预览：无需配置 Xcode，直接在 iPhone 上写 iPhone/iPad 应用",
+      "updated_at": "2026-12-29T00:03:25.800467Z"
+    },
+    "https://x.com/Kimi_Moonshot/status/2137580165806903682": {
+      "status": "published",
+      "title": "Kimi K3.2 Flash 全量上线官方 API：1M 上下文 + 原生音视频输入，十并发 Subagent 协同实测省 65% Token",
+      "updated_at": "2026-12-29T00:03:25.800467Z"
+    },
+    "https://x.com/rasbt/status/2137562319932498005": {
+      "status": "published",
+      "title": "2026 年 102 款开源大模型架构全景复盘：GQA 仍是基本盘，前沿大尺寸模型加速倒向 MLA 与混合循环架构",
+      "updated_at": "2026-12-29T00:03:25.800467Z"
+    },
+    "https://blog.google/products-and-platforms/products/search/new-years-resolutions-tips-2027": {
+      "status": "skipped",
+      "title": "6 ways to stick to your 2027 resolutions with Search",
+      "updated_at": "2026-12-29T00:03:25.800467Z"
     }
   }
 }

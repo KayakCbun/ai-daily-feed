@@ -1,0 +1,19 @@
+{
+  "id": "vllm-minimax-m4-inferencex",
+  "url": "https://x.com/vllm_project/status/2137664740688351709",
+  "source": "vLLM Project / SemiAnalysis (X.com)",
+  "category": "开源与工程生态",
+  "published_at": "2026-12-28T21:39:24Z",
+  "fetched_date": "2026-12-29",
+  "original_title": "A first look at MiniMax M4 on vLLM before the weights are public (with SemiAnalysis InferenceX)",
+  "title_zh": "权重开源前抢先看：MiniMax M4 落地 vLLM 与 GB300 NVL72，2.74T MoE 单流飙至 900 tok/s、960 并发仍保 136 tok/s",
+  "language": "en",
+  "why_read": "MiniMax M4 尚未正式开源权重，vLLM 与 SemiAnalysis 率先联合披露其核心架构规格与 InferenceX 基准成绩：2.74T 总参数 MoE 搭配 4× KV Cache 压缩及 SSD 显存扩展（MFlashKV），在 Agentic Coding 高并发场景下跑出惊人吞吐。",
+  "takeaways": [
+    "**首次曝光 M4 架构规模**：SemiAnalysis 披露 **MiniMax M4** 是一个总参数量达 **2.74T**、单 Token 激活参数 **66B** 的 MoE 模型，权重即将在近期开源。",
+    "**极致 KV Cache 压缩与 SSD 扩展**：引入 **MSA2** 稀疏注意力机制，将每 Token 每层的 KV Cache 占用较 M3 压缩 **4 倍**；配合 **MFlashKV**，直接把 SSD 作为 GPU 显存的延伸用于超长上下文推理。",
+    "**GB300 NVL72 极限并发实测**：在 **AgentX** 的 Agentic Coding 负载下，P90 交互延迟指标达到单会话约 **900 tok/s/user**，而在 **960 路并发会话**压力下，vLLM 依然维持 **136 tok/s/user** 的高输出速度。",
+    "**vLLM 工程优化飞轮**：团队针对 Disaggregated Prefill/Decode 优化了稀疏注意力算子，在高并发下开启 KV Cache 卸载至 SSD，并深度调优低延迟专用 Kernel。"
+  ],
+  "body_markdown": "在 **MiniMax M4** 模型权重正式公开发布前，**vLLM** 官方团队联合 **MiniMax** 与 **SemiAnalysis**（以及 Inferact、RadixArk 团队），率先放出了 M4 在 **NVIDIA GB300 NVL72** 硬件平台上跑 **AgentX** 评测的早期推理基准数据。\n\n这不仅是一次引擎性能首秀，也让外界首次窥见 MiniMax 新一代旗舰 MoE 模型的真实参数规模与底层推理创新。\n\n![](https://pbs.twimg.com/media/HaqCwIrbUAAvR06.jpg?name=orig)\n\n---\n\n## 一、MiniMax M4 核心规格首次披露：2.74T MoE 与 4 倍 KV Cache 瘦身\n\n根据 SemiAnalysis 同步公开的 InferenceX 评测信息，MiniMax M4 在模型结构与显存效率上做出了两项关键演进：\n\n- **超大稀疏 MoE 架构**：总参数量高达 **2.74T**，每个 Token 激活 **66B** 参数；\n- **MSA2 稀疏注意力**：相比上一代 M3，将单个 Token 在每一层的 **KV Cache 占用直接压缩为原来的 1/4（4× 缩减）**；\n- **MFlashKV 外存扩展**：更进一步把 **SSD** 纳入 GPU 显存的扩展层，专门应对超长上下文与高并发 Agent 会话下的显存瓶颈。\n\n> 在 Agentic Coding 这类重度多轮、长上下文、高并发的真实工作负载中，决定推理成本与体验上限的早已不只是 FLOPS，而是 **KV Cache 容量密度与跨层级调度效率**。\n\n---\n\n## 二、NVIDIA GB300 NVL72 上的 AgentX 基准表现\n\n在 SemiAnalysis AgentX 的 **Agentic Coding** 工作负载（P90 交互性指标）下，MiniMax M4 在 GB300 NVL72 上交出了亮眼成绩单：\n\n| 并发场景 | 推理吞吐表现（P90 交互延迟口径） | 关键说明 |\n| --- | --- | --- |\n| **单会话（Single Session）** | **~900 tok/s/user** | 极低首字与生成延迟，支撑高频迭代编程 |\n| **960 路高并发（vLLM）** | **136 tok/s/user** | 两大引擎在 960 并发下均保持 **130+ tok/s/user** |\n\nSemiAnalysis 表示，本次预览成绩由 RadixArk 与 Inferact 团队在 GB300 集群上实测并经由 SemiAnalysis 验证；待 M4 权重正式开源后，相关测试将接入上游 GitHub Actions CI 自动复现并公开完整 Pareto 曲线（详见 [InferenceX MiniMax M4 基准页](https://inferencex.semianalysis.com/infx/inference/minimax-m4)）。\n\n---\n\n## 三、vLLM 为 M4 落地的三大底层优化\n\n为了把 2.74T 模型的潜力在生产级并发下榨干，vLLM 团队重点推进了三项系统工程改造：\n\n1. **Prefill/Decode 分离式稀疏注意力优化**：针对 Disaggregated Prefill 与 Decode 架构专门适配稀疏注意力计算路径；\n2. **高并发 KV Cache SSD 卸载**：当并发会话攀升时启用 SSD Offloading，打破单机 HBM 容量天花板；\n3. **低延迟专用 Kernel 调优**：围绕 MoE 与稀疏注意力热点路径定制高性能算子。\n\nvLLM 团队透露，在提交这组预览成绩之后，他们的“优化飞轮”仍在持续加速，更多工程细节将在模型正式开源后陆续揭晓。"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "openai-codex-cloud-ios-previews",
+  "url": "https://x.com/OpenAIDevs/status/2137619257206976604",
+  "source": "OpenAI Developers (X.com)",
+  "category": "AI 应用与产品更新",
+  "published_at": "2026-12-28T18:38:40Z",
+  "fetched_date": "2026-12-29",
+  "original_title": "You can now build and preview iPhone apps from your iPhone",
+  "title_zh": "OpenAI 推出 Codex Cloud iOS 实时预览：无需配置 Xcode，直接在 iPhone 上写 iPhone/iPad 应用",
+  "language": "en",
+  "why_read": "Coding Agent 彻底摆脱本地重型 IDE 束缚的里程碑更新：无论是桌面端还是手机端，在 Codex Cloud 对话框旁即可直接交互预览并持续迭代 iPhone 与 iPad 应用，真正实现“随时随地用手机造应用”。",
+  "takeaways": [
+    "**移动端原生构建与实时预览**：在桌面端或 iPhone 的 **Codex Cloud** 中，用自然语言描述想开发的 iOS 应用，对话界面旁会直接渲染出**可交互的实时应用预览**，支持边聊边改、持续迭代。",
+    "**彻底告别本地 Xcode 环境**：全流程运行在云端环境中，**无需任何本地 Xcode 安装或编译配置**，大幅降低 iOS 与 iPadOS 原生应用开发的启动门槛。",
+    "**覆盖个人与团队订阅档位**：该能力已向 **ChatGPT Plus、Pro 与 Business** 方案用户开放，在 Codex 中选择云端环境（Cloud environment）即可立即上手。",
+    "**跨设备异步 Agent 工作流闭环**：依托 Codex Cloud 的独立云端工作区与移动端协作能力，即便合上电脑，任务仍可持续在云端运行，用户可随时在手机上审批命令、查看代码 Diff 并预览效果。"
+  ],
+  "body_markdown": "OpenAI Developers 正式宣布了一项引发开发者圈刷屏的更新（发布后迅速收获超 190 万次浏览与 1.6 万点赞）：**现在，你可以直接从自己的 iPhone 上构建并实时预览 iPhone 与 iPad 应用了。**\n\n这意味着，开发原生 Apple 生态应用不再强绑定一台配置好重型开发环境的 Mac。\n\n---\n\n## 一、核心体验：对话即构建，零 Xcode 门槛\n\n无论是在桌面端还是移动端，只要打开 **Codex Cloud**，开发者的工作流就被大幅简化为三步：\n\n1. **描述需求**：直接用自然语言说明你想打造的 iPhone 或 iPad 应用功能与界面；\n2. **旁路实时交互预览**：无需等待繁琐的本地构建或部署，对话界面旁会直接出现**可点击交互的实时预览画面**；\n3. **多轮对话迭代**：一边体验预览效果，一边继续向 Codex 提出修改意见并即时刷新。\n\n> 整个过程**无需安装或配置 Xcode**，真正把“从灵感到可交互 App 原型”的闭环压缩到了移动设备指尖。\n\n---\n\n## 二、如何开启：面向 Plus / Pro / Business 用户的云端工作流\n\n目前支持该功能的方案包括 **ChatGPT Plus、Pro 与 Business**。\n\n根据 [Codex Cloud 官方文档](https://learn.chatgpt.com/docs/cloud)，使用方式非常轻量：\n\n- **无仓库零起步或直连代码库**：在 Web、桌面端选择 **Work in > Cloud**，或在 ChatGPT 移动端直接打开 **Codex**，选用默认云端环境即可从零起步；也可以通过绑定的 GitHub / GitLab 账号拉取现有项目仓库；\n- **独立持久化云端工作区**：每个任务都拥有独立的云端 Workspace，即便你的本地电脑进入休眠，Agent 依然在云端持续跑任务、执行测试；\n- **可复用环境与团队协作**：针对需要特定依赖、包管理或受控网络密钥（Network Secrets）的团队项目，工程师还可以发布标准化的 Cloud Environment，让所有成员一键沿用一致环境。\n\n---\n\n## 三、从“桌面编程助手”走向“全天候移动端软件工厂”\n\n结合 OpenAI 近期同步完善的 [Codex on Mobile](https://learn.chatgpt.com/docs/mobile) 能力（支持在手机上随时发起任务、审批高危命令、审查文件 Diff 与测试结果），这次新增的 **iPhone/iPad 实时预览**补齐了移动端闭环中最后一块视觉拼图：\n\n过去在手机上远程指挥 Coding Agent，往往只能看文本日志和代码 Diff；如今加上可交互的实时运行预览，**非桌面场景下的端到端 App 原型开发与验收**第一次变得顺畅可行。"
+}
