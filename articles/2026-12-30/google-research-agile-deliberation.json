@@ -1,0 +1,19 @@
+{
+  "id": "google-research-agile-deliberation",
+  "url": "https://x.com/GoogleAI/status/2137940655716356180",
+  "source": "Google AI (X.com)",
+  "category": "X 实时发布",
+  "published_at": "2026-12-29T15:55:47Z",
+  "fetched_date": "2026-12-30",
+  "original_title": "Agile Deliberation: How AI helps humans define the gray areas",
+  "title_zh": "Google Research 开源「敏捷商榷（Agile Deliberation）」框架：让 VLM 主动挑出边界灰区案例，双向对齐主观视觉分类器",
+  "language": "en",
+  "why_read": "在做内容审核、点击诱饵识别或“健康饮食/高级审美”等主观分类器时，人往往自己也说不清完整边界。Google Research 开源的 Agile Deliberation 把单向人工标注变成“AI 主动找边缘反例挑战人类 -> 人类反馈 -> LLM 自动优化 Prompt”的双向协作，在 18 场真人长时实验中全面超越手工调优并显著缓解认知疲劳。",
+  "takeaways": [
+    "**从“人当标尺”转向“人机双向商榷”**：传统 ML 假定人类标注前就拥有稳定完整的边界定义，但面对主观概念（如“热狗算不算三明治”、“高糖果汁算不算健康食物”），人往往只有在看到棘手边缘案例时才会明确自身真实意图。",
+    "**两阶段工作流（Concept Scoping + Concept Iteration）**：第一阶段引导用户把模糊大概念拆成“正例子类（In-scope）+ 明确排除项（Out-of-scope）”；第二阶段由 **VLM 主动检索语义边界图像**挑战既有规则，再把人类反馈送入 **LLM 自动 Prompt 优化闭环**。",
+    "**并非盲目降低模型不确定性，而是专攻“人类认知盲区”**：借鉴主动学习（Active Learning），但检索目标不是机器方差最小，而是专门挑出最容易引发歧义的“灰区图像”，帮专家暴露此前未曾预料的规则漏洞。",
+    "**18 场 1.5 小时真人实验验证与开源**：在“健康饮食”与“诱导点击（Pay-to-Play）”内容审核两大主观任务中，Agile Deliberation 在最难的边缘样本上一致击败 Zero-shot、全自动 AI 拆解（Modeling Collaborator）与手工改写 Prompt，且大幅降低心理负担；代码与 CVPR 论文已开源至 GitHub。"
+  ],
+  "body_markdown": "Google AI 官方账号（[@GoogleAI](https://x.com/GoogleAI/status/2137940655716356180)）重点推介了来自 Google Research 的开源人机对齐框架 **[Agile Deliberation（敏捷商榷）](https://research.google/blog/agile-deliberation-how-ai-helps-humans-define-the-gray-areas/)**，并同步在 GitHub 开放了完整代码与交互式 Colab Demo。\n\n如何训练模型理解“健康饮食”“有启发性的艺术品”或“诱导性点击诱饵（Clickbait）”这类主观概念？传统机器学习假设人类标注员在开工前脑子里已经有一套完备、静止的分类规则——但在现实世界里，人自己往往也是在**遇到一个个棘手反例**（比如“果昔虽然是纯水果但含糖极高，算健康饮食吗？”）时，才逐渐摸清自己真正的评判标准。\n\n> **核心理念**：Agile Deliberation 把 Human-in-the-Loop 从“人类单向喂标签”重塑为**双向协作对话**——AI 主动拿边界灰区案例挑战人类，帮人类先理清自己没想明白的模糊边界，再自动编译成对齐的视觉分类器。\n\n![Agile Deliberation 两阶段工作流示意图](https://storage.googleapis.com/gweb-research2023-media/images/AgileDeliberation2_Workflow.width-1250.png)\n\n---\n\n## 一、两阶段机制：概念定界 + 边缘案例迭代\n\n框架将构建主观视觉分类器的过程拆解为两个结构化阶段：\n\n1. **阶段一：概念定界（Concept Scoping）**\n   系统不要求用户直接写出完美长 Prompt，而是引导用户把宽泛目标拆分为**纳入范围（In-scope）子类**与**明确排除（Out-of-scope）红线**。例如针对“健康饮食”，正例拆为沙拉、谷物碗、瘦肉蛋白，明确排除项设为加工食品与未烹调生鲜原料，以此建立结构化基线。\n\n2. **阶段二：概念迭代（Concept Iteration）**\n   灵感来自主动学习（Active Learning），但并非单纯挑机器最不确定的样本，而是利用 **VLM 主动挖掘挑战当前文本规则的“语义边界图像”**（如高糖水果奶昔）。用户只需对这些具体图片表态，无需自己绞尽脑汁改 Prompt——人类反馈会直接触发背后的 **LLM 自动 Prompt 优化闭环**，同步更新分类边界。\n\n---\n\n## 二、18 场真人实验：准确率提升的同时，终结“改 Prompt 焦虑”\n\n因为主观概念没有静态客观标准答案，研究团队跳过了离线合成测试，直接组织了 **18 场、每场长达 1.5 小时的真人对照实验**，在“健康饮食”与真实业务中的“Pay-to-Play 诱导点击审核”两类高难度主观场景下，对比了四种范式：\n\n- **Zero-shot 一次性 Prompt**：写完初始提示词即结束，无法发现盲区；\n- **Modeling Collaborator（全自动 AI 拆解）**：由 Agent 全权自动拆解标准，但把人类踢出闭环，无法纠正偏差；\n- **人工商榷（Manual Deliberation）**：靠电子表格翻图、猜检索词、手工改写原始 Prompt；\n- **Agile Deliberation**。\n\n![分类器准确率对比与用户体验指标对比](https://storage.googleapis.com/gweb-research2023-media/images/AgileDeliberation4_UXMetrics.width-1250.png)\n\n![Agile vs Manual 用户认知负荷与焦虑对比](https://storage.googleapis.com/gweb-research2023-media/images/AgileDeliberation3_ClassifierPerf.width-1250.png)\n\n实验结论非常鲜明：\n\n- **攻克最难边缘样本**：Agile Deliberation 组在跨时间标注一致性与分类器准确率上全面领先（尤其在传统模型最容易按通用默认偏见误判的棘手主观图上拉开了最大差距），而手工改写 Prompt 甚至时常越改越差；\n- **消除“Prompt 工程焦虑”**：真人访谈揭示，手工调优时用户最痛苦的是“不知道该搜什么词找反例”，且极其焦虑“改了一句提示词修好 A 错题，会不会把之前修好的 B 类搞崩”。Agile Deliberation 把计算与规则重写完全交给系统后台，**100% 参与者均更偏好该交互方式**。\n\n相关论文已收录于 CVPR 2026，完整源码与 `Healthy Food` 示例 Notebook 已公开在 [Google Research GitHub 仓库](https://github.com/google-research/google-research/tree/master/agile_deliberation)。"
+}

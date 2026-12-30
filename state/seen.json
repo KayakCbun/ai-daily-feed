@@ -419,6 +419,86 @@
       "status": "skipped",
       "title": "6 ways to stick to your 2027 resolutions with Search",
       "updated_at": "2026-12-29T00:03:25.800467Z"
+    },
+    "https://simonwillison.net/2026/Dec/29/advent-calendar-retrospective": {
+      "status": "published",
+      "title": "Simon Willison 复盘 25 天日更技术视频工程流：让 GPT-6.3 Astra 与 Claude Opus 5.6 接管剪辑、转录与缓存救灾",
+      "updated_at": "2026-12-30T00:05:01.215078Z"
+    },
+    "https://x.com/GoogleAI/status/2137940655716356180": {
+      "status": "published",
+      "title": "Google Research 开源「敏捷商榷（Agile Deliberation）」框架：让 VLM 主动挑出边界灰区案例，双向对齐主观视觉分类器",
+      "updated_at": "2026-12-30T00:05:01.215078Z"
+    },
+    "https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-december-2026": {
+      "status": "published",
+      "title": "Google 2026 年 12 月 AI 发布全览：Gemini Helium 输出 Token 直降 40%、网安模型 Titanium 与毫秒级决策模型 Decision 2 登场",
+      "updated_at": "2026-12-30T00:05:01.215078Z"
+    },
+    "https://x.com/MiniMax__AI/status/2137724823216517544": {
+      "status": "published",
+      "title": "MiniMax M4 抢跑 SemiAnalysis InferenceX：2.74T MoE 依托 MSA2 与 SSD 扩展 KV 缓存，960 并发下仍稳超 130 tok/s",
+      "updated_at": "2026-12-30T00:05:01.215078Z"
+    },
+    "https://x.com/addyosmani/status/2137717905844519226": {
+      "status": "published",
+      "title": "Anthropic 撤回 Claude Desktop 反欺诈设备检测实验：坦承客户端代码权限过宽，已全局关闭并删除采集数据",
+      "updated_at": "2026-12-30T00:05:01.215078Z"
+    },
+    "https://developers.openai.com/blog/how-to-make-your-3d-worlds-sound-better": {
+      "status": "published",
+      "title": "OpenAI 详解用 GPT-6.3 Astra 与新音频模型打造 3D 空间声景：从生成、自听调优到 WebAssembly HRTF 实时混音",
+      "updated_at": "2026-12-30T00:05:01.215078Z"
+    },
+    "https://x.com/vllm_project/status/2137540469546754534": {
+      "status": "published",
+      "title": "vLLM 生态开源决策专用 Loop Transformer「MOBIUS-1 Flash」：9B 体积循环加倍算力，70ms 完成多模态路由与校准判断",
+      "updated_at": "2026-12-30T00:05:01.215078Z"
+    },
+    "https://manus.im/blog/how-manus-evaluates-models-across-tasks": {
+      "status": "published",
+      "title": "Manus 如何按任务路由并评测大模型：七大生产级 Agent 工作流的单维度拆解与真实数据验证",
+      "updated_at": "2026-12-30T00:05:01.215078Z"
+    },
+    "https://x.com/OpenAIDevs/status/2137989116163707147": {
+      "status": "skipped",
+      "title": "What does it take to make a virtual world sound real?",
+      "updated_at": "2026-12-30T00:05:01.215078Z"
+    },
+    "https://x.com/rasbt/status/2137965478236827950": {
+      "status": "skipped",
+      "title": "Turns out my best protection against Umber Finch was not opening the Claude Desktop app since March :)",
+      "updated_at": "2026-12-30T00:05:01.215078Z"
+    },
+    "https://x.com/ClementDelangue/status/2137962226292031755": {
+      "status": "skipped",
+      "title": "[RT @ClementDelangue] another reason why concentrating capabilities in a few labs isn't safe: weights can and will be stolen (and so…",
+      "updated_at": "2026-12-30T00:05:01.215078Z"
+    },
+    "https://blog.google/innovation-and-ai/technology/ai/google-announcements-recap-2026": {
+      "status": "skipped",
+      "title": "60 of our biggest announcements in 2026",
+      "updated_at": "2026-12-30T00:05:01.215078Z"
+    },
+    "https://x.com/ClementDelangue/status/2137911574006477098": {
+      "status": "skipped",
+      "title": "[RT @ClementDelangue] loved my time at IIMB! fun fact: my cofounder @julien_c also spent some time in Bangalore for an internship...",
+      "updated_at": "2026-12-30T00:05:01.215078Z"
+    },
+    "https://x.com/MiniMax__AI/status/2137729041339908413": {
+      "status": "skipped",
+      "title": "We set out to make MiniMax M4 the most efficient base model for post-training at scale.",
+      "updated_at": "2026-12-30T00:05:01.215078Z"
+    },
+    "https://x.com/ManusAI/status/2137564796338008564": {
+      "status": "skipped",
+      "title": "Rome wasn’t built in a day.",
+      "updated_at": "2026-12-30T00:05:01.215078Z"
+    },
+    "https://factory.ai/news/migrate-post-quantum": {
+      "status": "skipped",
+      "title": "Migrate Post Quantum",
+      "updated_at": "2026-12-30T00:05:01.215078Z"
     }
   }
 }

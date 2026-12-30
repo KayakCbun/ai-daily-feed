@@ -1,0 +1,19 @@
+{
+  "id": "minimax-m4-inferencex-gb300-benchmarks",
+  "url": "https://x.com/MiniMax__AI/status/2137724823216517544",
+  "source": "MiniMax (X.com)",
+  "category": "国内头部模型团队",
+  "published_at": "2026-12-29T01:38:09Z",
+  "fetched_date": "2026-12-30",
+  "original_title": "MiniMax M4 on InferenceX: 2.74T MoE with MSA2 and MFlashKV",
+  "title_zh": "MiniMax M4 抢跑 SemiAnalysis InferenceX：2.74T MoE 依托 MSA2 与 SSD 扩展 KV 缓存，960 并发下仍稳超 130 tok/s",
+  "language": "en",
+  "why_read": "MiniMax 在 M4 开源权重正式放出前率先在 SemiAnalysis InferenceX 披露架构规格与 GB300 NVL72 实测性能：单会话 ~900 tok/s、960 并发 Agentic 编程负载下仍能维持 130+ tok/s/user，核心靠 MSA2 将每层每 Token KV Cache 压缩 4 倍，并用 MFlashKV 将 SSD 扩展为长上下文推理显存。",
+  "takeaways": [
+    "**2.74T 总参 / 66B 激活的超大规模 MoE**：SemiAnalysis 确认 MiniMax M4 为 **2.74 万亿参数 MoE** 架构，每个 Token 仅激活 **66B 参数**，且正式预告即将开放开源权重（Open Weights）。",
+    "**MSA2 与 MFlashKV 双重突破长程 Agent 内存墙**：**MSA2** 将每层每 Token 的 KV Cache 占用比 M3 降低 **4 倍**；**MFlashKV** 更进一步把高速 **SSD** 作为 GPU 显存的扩展层，专门支撑长上下文、高并发的 Agent 推理工作流。",
+    "**GB300 NVL72 实测极高并发吞吐**：由 RadixArk（SGLang）与 Inferact（vLLM）在 GB300 NVL72 上完成基准测试并经 SemiAnalysis 核验：AgentX 编程负载 P90 交互延迟下，**单会话约 900 tok/s/user，960 并发会话下双引擎均达 130+ tok/s/user**。",
+    "**专为规模化后训练与高并发 Agent 优化**：MiniMax 同步透露 M4 的设计目标之一是成为“最适合大规模后训练（Post-training at scale）的高效基座模型”，开源权重上线后 InferenceX 将在上游 CI 完整复测。"
+  ],
+  "body_markdown": "在正式发布开源权重前夕，MiniMax 联合独立评测基准平台 **SemiAnalysis InferenceX**、**SGLang（RadixArk）** 与 **vLLM（Inferact）** 团队率先公开了新一代旗舰模型 **MiniMax M4** 的核心参数与硬件推理数据。\n\n> **核心看点**：面对高并发 Agentic Coding 带来的巨量上下文与 KV Cache 显存瓶颈，MiniMax M4 直接从注意力机制与存储分层两条路径给出工程解法，并已明确预告**开源权重即将登场**。\n\n---\n\n## 一、核心架构规格：2.74T MoE 与两大 KV Cache 黑科技\n\n根据 SemiAnalysis 披露的早期预览信息，MiniMax M4 针对长程、高并发智能体场景做了三项关键设计：\n\n1. **超大规模稀疏 MoE**：总参数量高达 **2.74 万亿（2.74T）**，但单 Token 激活参数量控制在 **66B**，兼顾旗舰智能上限与解码算力成本；\n2. **MSA2 注意力压缩**：相比上一代 M3，**MSA2 将每层每个 Token 的 KV Cache 体积直接削减 4 倍**，从源头上缓解多轮长对话与多工具轨迹下的显存爆炸；\n3. **MFlashKV（SSD 显存扩展）**：在此基础上，MiniMax 引入 **MFlashKV** 技术，直接利用 **SSD 作为 GPU 显存的延伸层**来承载超长上下文 KV 状态，大幅提升单节点可同时维持的并发 Agent 会话数。\n\n---\n\n## 二、GB300 NVL72 基准成绩：960 并发下的 Agentic 编程吞吐\n\n本次测试由 RadixArk 与 Inferact 团队分别基于 **SGLang** 与 **vLLM** 在 **NVIDIA GB300 NVL72** 上运行，采用 **AgentX 的 Agentic Coding 工作负载**（P90 交互延迟口径），结果已由 SemiAnalysis 复核：\n\n| 测试场景 | 实测单用户生成速度 | 备注 |\n| --- | --- | --- |\n| **单会话（Single Session）** | **~900 tok/s/user** | 极低交互延迟，适合实时编程与多步思考 |\n| **960 并发会话（Concurrent）** | **130+ tok/s/user** | SGLang 与 vLLM 双引擎均达成该水平 |\n\nSemiAnalysis 表示，目前完整帕累托曲线与基准看板已上线 [InferenceX MiniMax M4 专页](https://inferencex.semianalysis.com/infx/inference/minimax-m4)（当前标为 Official Preview，待 M4 开源权重正式公开后，将在上游 CI 环境中完成全量可复现复测）。"
+}
