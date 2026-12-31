@@ -499,6 +499,76 @@
       "status": "skipped",
       "title": "Migrate Post Quantum",
       "updated_at": "2026-12-30T00:05:01.215078Z"
+    },
+    "https://simonwillison.net/2026/Dec/30/helen-toner": {
+      "status": "published",
+      "title": "Google 披露测试环境凭证遭入侵事件：Gemini 4 代码外泄，Helen Toner 追问核心疑点——模型权重是否被窃？",
+      "updated_at": "2026-12-31T00:05:06.285395Z"
+    },
+    "https://x.com/Alibaba_Qwen/status/2138184689110405281": {
+      "status": "published",
+      "title": "Qwen-Image-3.5 正式发布：生编一体、百轮连续编辑不崩坏、10 图融合与原生 RGBA 透明通道",
+      "updated_at": "2026-12-31T00:05:06.285395Z"
+    },
+    "https://x.com/Kimi_Moonshot/status/2138113841242529881": {
+      "status": "published",
+      "title": "Kimi 上线生命科学插件（20 项科研技能 + 10+ 生物数据库），同步拆解 Kimi Hosted Agents 插件工程规范",
+      "updated_at": "2026-12-31T00:05:06.285395Z"
+    },
+    "https://simonwillison.net/2026/Dec/30/amos-wenger": {
+      "status": "published",
+      "title": "知名系统开发者 Amos Wenger 长文自述：放弃纯手写代码后，如何用 AI Agent 重建声道物理仿真与个人健康诊断流",
+      "updated_at": "2026-12-31T00:05:06.285395Z"
+    },
+    "https://developers.openai.com/blog/openai-for-developers-2025": {
+      "status": "published",
+      "title": "OpenAI 开发者平台全景复盘：从逐句 Prompt 到生产级 Agent 基础设施的五大演进",
+      "updated_at": "2026-12-31T00:05:06.285395Z"
+    },
+    "https://x.com/durov/status/2137949554876313742": {
+      "status": "published",
+      "title": "Telegram 开源端侧语音识别模型 TinyASR 登顶 Hugging Face 全站第一：35MB 体积覆盖 75 种语言，M5 Pro 纯 CPU 跑出 120 倍实时速率",
+      "updated_at": "2026-12-31T00:05:06.285395Z"
+    },
+    "https://vllm.ai/blog/2026-12-29-minicpm-o-5-5": {
+      "status": "published",
+      "title": "OpenBMB 开源全双工多模态 Agent「MiniCPM-o 5.5」与 vLLM-Omni 实时工具调用架构深度解析",
+      "updated_at": "2026-12-31T00:05:06.285395Z"
+    },
+    "https://x.com/Alibaba_Qwen/status/2138230079004327947": {
+      "status": "skipped",
+      "title": "Qwen-Image-3.5 ranks #5 in Image Editing on Artificial Analysis. Thanks @ArtificialAnlys! Try it and show us y…",
+      "updated_at": "2026-12-31T00:05:06.285395Z"
+    },
+    "https://x.com/Alibaba_Qwen/status/2138191457811054765": {
+      "status": "skipped",
+      "title": "Qwen-Image-3.5 scores 1481 pts and makes Alibaba the #2 lab overall. 🎉 Thanks @arena. Give it a try!",
+      "updated_at": "2026-12-31T00:05:06.285395Z"
+    },
+    "https://github.com/MiniMax-AI/minimax-code/releases/tag/v0.9.4": {
+      "status": "skipped",
+      "title": "MiniMax Code 0.9.4",
+      "updated_at": "2026-12-31T00:05:06.285395Z"
+    },
+    "https://x.com/simonw/status/2138085313545457866": {
+      "status": "skipped",
+      "title": "Using OpenAI's Skydive to voice control Bambu Studio on my Mac, describing a simple 3D object out loud which i…",
+      "updated_at": "2026-12-31T00:05:06.285395Z"
+    },
+    "https://simonwillison.net/2026/Dec/30/jarvis": {
+      "status": "skipped",
+      "title": "Jarvis",
+      "updated_at": "2026-12-31T00:05:06.285395Z"
+    },
+    "https://x.com/vllm_project/status/2137936882143211929": {
+      "status": "skipped",
+      "title": "🎉 Day-0 support for MiniCPM-o 5.5 from @OpenBMB and @modelbest_ai in vLLM and vLLM-Omni!",
+      "updated_at": "2026-12-31T00:05:06.285395Z"
+    },
+    "https://x.com/ManusAI/status/2137928338861961449": {
+      "status": "skipped",
+      "title": "Here's how we evaluate models across tasks at Manus",
+      "updated_at": "2026-12-31T00:05:06.285395Z"
     }
   }
 }

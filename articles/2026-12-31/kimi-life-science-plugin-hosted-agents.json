@@ -1,0 +1,19 @@
+{
+  "id": "kimi-life-science-plugin-hosted-agents",
+  "url": "https://x.com/Kimi_Moonshot/status/2138113841242529881",
+  "source": "Kimi / Moonshot (X.com)",
+  "category": "国内头部模型团队",
+  "published_at": "2026-12-30T03:23:58Z",
+  "fetched_date": "2026-12-31",
+  "original_title": "Kimi Life Science Plugin & Kimi Hosted Agents Plugins Architecture",
+  "title_zh": "Kimi 上线生命科学插件（20 项科研技能 + 10+ 生物数据库），同步拆解 Kimi Hosted Agents 插件工程规范",
+  "language": "en",
+  "why_read": "月之暗面（Kimi）发布面向日常科研的 Kimi Life Science Plugin，集成 20 项专业科研技能与 10 余个核心生物医药数据库；更值得开发者关注的是其底层已全面接入 Kimi Hosted Agents API，支持通过 `kimi.plugin.json` 将 `SKILL.md` 与远程 MCP Server 一键打包挂载至云端沙盒。",
+  "takeaways": [
+    "**开箱即用的科研 Agent 插件**：Kimi Life Science Plugin（早期版本）已上线 Kimi Work 与 Kimi.ai，打包 **20 项专业技能**（如药物靶点评估、单细胞/转录组分析、蛋白质结构设计及论文插图生成）并直连 **10+ 生物医药数据库**（PubMed、Open Targets、ClinicalTrials.gov、UniProt、AlphaFold DB、ChEMBL、RCSB PDB 等）。",
+    "**API 与云端沙盒全面打通**：开发者不仅可在终端用户界面通过 `/` 指令调用，还能直接通过 **Kimi Hosted Agents API**（`kimi-api-version: 2026-09-01-beta`）将官方或自定义插件挂载至自动化科研 Agent。",
+    "**标准化的 `kimi.plugin.json` 封装规范**：每个插件包均通过清单文件声明 `skills`（须含 `SKILL.md` 的本地技能目录，运行时自动挂载进云端沙盒）与 `mcpServers`（远程 MCP 服务 URL，不支持本地 stdio）。",
+    "**企业级安全隔离与版本锁定机制**：MCP 所需 OAuth 或 API 密钥不写入 Agent 配置，而是通过 **Vault** 在运行时动态注入；官方插件支持创建 Agent 版本时自动固定版本，自定义插件则支持精确锁版或 `latest` 唤醒时热解析。"
+  ],
+  "body_markdown": "月之暗面（[@Kimi_Moonshot](https://x.com/Kimi_Moonshot/status/2138113841242529881)）正式发布 **[Kimi Life Science Plugin](https://www.kimi.ai/news/open-model-for-science)**（早期预览版），同步上线 Kimi Work、Kimi.ai 网页端以及 **Kimi Hosted Agents API**。\n\n在此前已有科研团队基于 Kimi 开源权重进行领域微调的基础上，此次更新旨在把日常文献检索、生信分析与结构建模整合成标准化的 Agent 能力包，让科研人员无需反复切换专业工具链即可完成端到端实验与论文工作流。\n\n> “科学是人类最古老的开源项目。”—— Kimi 官方发布宣言\n\n![](https://pbs.twimg.com/media/HawbL2abcAAkGsa.jpg?name=orig)\n\n---\n\n## 一、Kimi Life Science Plugin 核心能力\n\n本次发布的生命科学插件围绕实验室与计算生物学高频场景，集成了两大核心组件：\n\n1. **20 项专业科研技能（Skills）**：涵盖药物靶点评估、组学数据分析（如 Bulk / 单细胞 RNA-seq）、蛋白质结构设计（集成 ESM、Chai-1、Boltz 等工具链）、科研图表绘制与论文草稿撰写。\n2. **10+ 权威生物医药数据库直连**：原生打通 PubMed、Open Targets、ClinicalTrials.gov、UniProt、AlphaFold DB、ChEMBL 与 RCSB PDB 等核心数据源，支持通过 `/` 命令串行或并行协调多步检索与计算。\n\n与此同时，API 用户现在即可通过 **[Kimi Hosted Agents 插件体系](https://platform.kimi.ai/docs/hosted-agents/plugins)** 在自己的托管 Agent 中直接调用该官方插件。\n\n![](https://pbs.twimg.com/media/HayjH_Jb0AAtQth.jpg?name=orig)\n\n---\n\n## 二、工程深挖：Kimi Hosted Agents 的 Plugin 架构设计\n\n结合 [Kimi API Platform 官方文档](https://platform.kimi.ai/docs/hosted-agents/plugins)，Kimi 将 **Plugin（插件）** 定义为托管 Agent 中可复用的能力打包单元——一次挂载即可同时注入工具连接与领域技能，免去逐个配置 MCP 和 Prompt 的繁琐。\n\n### 1. 官方插件 vs 自定义插件\n\n| 对比维度 | 官方插件（Official Plugins） | 自定义插件（Custom Plugins） |\n| --- | --- | --- |\n| **维护与可见性** | 平台发布并维护，所有项目可见（单独计费） | 开发者通过 `kha` CLI、控制台或 API 上传，仅限所属项目可见 |\n| **引用方式** | 仅需传入 `plugin_id`（不可手动指定版本号） | 传入 `plugin_id`，支持省略锁最新、指定精确语义版本或传 `latest` |\n| **版本与生命周期** | 创建新 Agent 版本时自动锁定当前活跃官方版本，避免线上静默破坏 | 版本不可变（Immutable）；传 `latest` 时在每次 Agent 唤醒时重新解析；支持归档（Archive） |\n\n### 2. 插件包规范：`kimi.plugin.json` + `SKILL.md` + 远程 MCP\n\n一个自定义插件本质上是一个根目录包含 `kimi.plugin.json` 的 ZIP 归档包，核心结构如下：\n\n- **`skills`**：以 `./` 开头的技能目录数组，每个目录中必须包含标准 **`SKILL.md`**，运行时会被平台**自动挂载进云端沙盒（Cloud Sandbox）**；\n- **`mcpServers`**：远程 MCP 服务映射表（仅支持通过 `url` 声明远程服务，**不支持本地 `stdio` 模式**）；\n- **`interface`**：包含展示名称、不超过 20 字符的简短描述、`tryPrompts` 示例提示词，以及默认语言（`zh-CN` / `en-US`）与本地化目录 `./locales/`。\n\n对于需要 OAuth 授权或密钥认证的 MCP 服务，凭证**严禁写入 Agent 静态配置**，而是由平台 **Vault** 在运行时动态注入，工具开关与权限规则与直接挂载在 Agent 上的 MCP 完全一致。\n\n### 3. CLI 与 API 调用示例\n\n开发者可以通过 `kha` CLI 或 REST API 列出当前可用的官方插件并打包发布自己的插件版本：\n\n```bash\n# 通过 REST API 获取官方插件目录\ncurl \"https://api.moonshot.ai/v1/plugins?scope=official\" \\\n  --header \"Authorization: Bearer $KIMI_API_KEY\" \\\n  --header \"kimi-api-version: 2026-09-01-beta\"\n\n# 使用 kha CLI 列出官方插件或发布自定义插件新版本\nkha plugins list --scope official\nkha plugins versions create \"$PLUGIN_ID\" data-tools-1.1.0.zip\n```"
+}

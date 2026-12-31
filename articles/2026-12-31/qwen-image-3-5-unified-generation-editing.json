@@ -1,0 +1,19 @@
+{
+  "id": "qwen-image-3-5-unified-generation-editing",
+  "url": "https://x.com/Alibaba_Qwen/status/2138184689110405281",
+  "source": "Qwen 通义千问 (X.com)",
+  "category": "国内头部模型团队",
+  "published_at": "2026-12-30T08:05:30Z",
+  "fetched_date": "2026-12-31",
+  "original_title": "Introducing Qwen-Image-3.5: Unified Image Generation and Editing",
+  "title_zh": "Qwen-Image-3.5 正式发布：生编一体、百轮连续编辑不崩坏、10 图融合与原生 RGBA 透明通道",
+  "language": "en",
+  "why_read": "阿里通义千问团队发布新一代图像生成与编辑一体模型 Qwen-Image-3.5，主打“100+ 轮连续编辑像素级稳定”、最多 10 张参考图融合与原生 RGBA 透明图层输出；上线即在 Image Edit Arena 砍下 1481 分并列总榜第三，在 Artificial Analysis 图像编辑榜冲至全球第五、增删改物体单项第一。",
+  "takeaways": [
+    "**百轮连续编辑不漂移**：针对多轮修图常见的画质衰减与主体走样问题，Qwen-Image-3.5 实现 100 轮以上连续修改仍保持像素级一致性，精准保留无需改动区域。",
+    "**10 图融合与原生 RGBA 透明输出**：单次支持输入最多 10 张参考图融合人物、物体、场景与风格；原生直接输出四通道 RGBA 透明背景图像，省去二次抠图步骤即可导入海报与游戏引擎。",
+    "**权威盲测双榜大幅跃升**：在 **Image Edit Arena** 首秀即达 **1481 分**（单模型并列第 3，助阿里升至综合第 2 实验室，文字渲染单项第 3）；在 **Artificial Analysis** 图像编辑榜从上一代 #31 跃居 **#5**（增删/替换物体排名 **#1**），文生图物理规律理解从 #30 升至 **#3**。",
+    "**极具竞争力的商业定价**：编辑输入图统一 **$0.008 / 张**（1K/2K 同价），输出图 **1K 仅 $0.012 / 张**（较上一代 Qwen-Image-3.0-Pro 降价 70%）、**2K 仅 $0.024 / 张**，已上线 QwenCloud 与阿里云百炼。"
+  ],
+  "body_markdown": "阿里巴巴通义千问（[@Alibaba_Qwen](https://x.com/Alibaba_Qwen/status/2138184689110405281)）正式发布新一代“生编一体”图像模型 **[Qwen-Image-3.5](https://qwen.ai/blog?id=qwen-image-3.5)**，支持文生图、图生图与超长程多轮连续编辑，目前已在 [QwenCloud](http://www.qwencloud.com/models/qwen-image-3.5) 开放体验与 API 调用。\n\n该发布推文在 24 小时内获得超过 **10,000 次点赞** 与 **73 万次浏览**。相比前代，Qwen-Image-3.5 在视觉理解深度、复杂推理与指令遵循精度上实现跨代跃升。\n\n---\n\n## 一、四大核心能力升级\n\n### 1. 100+ 轮连续编辑像素级稳定\n\n传统图像编辑模型往往在经历 3–5 轮迭代修改后，画面就会出现累积噪点、色调偏移或背景走样。Qwen-Image-3.5 针对长链路多轮编辑专门优化，即使经过 **100 轮以上连续局部修改**，未改动区域的像素级一致性依然保持稳定。\n\n### 2. 最多支持 10 张参考图精确融合\n\n模型单次可同时接收最多 **10 张参考图像**，将不同来源的人物、道具、场景与画风融合成一张光影和透视自洽的画面，并支持“指哪改哪”的精确局部编辑。\n\n![](https://pbs.twimg.com/media/HaxbLqRboAA8SJ4.jpg?name=orig)\n\n![](https://pbs.twimg.com/media/HaxbMzhaMAAePdK.jpg?name=orig)\n\n### 3. 原生 RGBA 透明通道输出\n\n设计师与游戏开发者长期受限于“生成后还得二次抠图、边缘容易带白边”的痛点。Qwen-Image-3.5 原生支持直接输出带 Alpha 通道的四通道 **RGBA 透明背景图**，生成资产可直接拖入海报排版软件或游戏引擎中使用。\n\n![](https://pbs.twimg.com/media/HaxbPx6boAANcqn.jpg?name=orig)\n\n### 4. 多语言文字渲染与世界知识推理\n\n面向跨市场本地化需求，模型原生支持数十种语言的场景文字渲染（能够贴合画面材质与光照），并依托更强的世界知识与物理推理能力处理复杂构图。\n\n![](https://pbs.twimg.com/media/HaxbTvjbEAAWq8R.jpg?name=orig)\n\n---\n\n## 二、两大独立榜单成绩汇总\n\n发布当天，[@arena](https://x.com/Alibaba_Qwen/status/2138191457811054765) 与 [@ArtificialAnlys](https://x.com/Alibaba_Qwen/status/2138230079004327947) 两大权威独立评测机构同步公布了 Qwen-Image-3.5 的盲测成绩：\n\n### 1. Image Edit Arena（1481 分，并列全球第 3）\n\n- **总榜表现**：以 **1481 分** 与行业顶尖闭源模型并列第 3（中位单次编辑成本仅约 **$0.01**），在多图编辑榜（Multi Image Edit）以 **1476 分** 位列 **#4**，并助推阿里巴巴跃升为 Arena 综合 **#2 实验室**。\n- **较上代提升**：比排名 #26 的 Qwen-Image-2.1（1363 分）暴涨 **+118 分**。\n- **细分维度排名**：\n  - 卡通/动漫/奇幻：**#2**（+126 分）\n  - 文本渲染（Text Rendering）：**#3**（+167 分）\n  - 人像编辑（Portraits）：**#3**（+113 分）\n  - 3D 建模与成像：**#4**（+110 分）\n  - 产品/品牌与商业设计：**#4**（+137 分）\n  - 写实与电影感影像：**#5**（+105 分）\n\n### 2. Artificial Analysis 排行榜\n\n- **图像编辑（Image Editing）**：总体排名 **#5**（较 Qwen-Image-3.0-Pro 的 #31 大幅飙升），其中**添加/移除/替换物体（Adding, Removing or Replacing Objects）单项高居全球第 1**（此前为 #29）。\n- **文生图（Text-to-Image）**：总体排名 **#8**（此前为 #28），其中**物理规律理解（Physics）单项从 #30 跃升至第 3**。\n\n---\n\n## 三、API 定价对比\n\n| 计费项 | 1K 分辨率价格 | 2K 分辨率价格 | 备注 |\n| --- | --- | --- | --- |\n| **输入图像（编辑基准图/参考图）** | `$0.008 / 张` | `$0.008 / 张` | 折合每千张 $8 |\n| **输出图像（生成/编辑结果）** | `$0.012 / 张` | `$0.024 / 张` | 1K 输出较上代 Pro（$40/千张）降价 **70%** |"
+}
