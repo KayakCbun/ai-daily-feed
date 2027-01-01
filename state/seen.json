@@ -569,6 +569,66 @@
       "status": "skipped",
       "title": "Here's how we evaluate models across tasks at Manus",
       "updated_at": "2026-12-31T00:05:06.285395Z"
+    },
+    "https://simonwillison.net/2026/Dec/31/unkernel": {
+      "status": "published",
+      "title": "unkernel：把真实 Linux 内核直接编译成 WebAssembly，1 秒内启动、正在重塑 Agent 沙箱边界",
+      "updated_at": "2027-01-01T00:04:42.310444Z"
+    },
+    "https://simonwillison.net/2026/Dec/31/grok-5-river-1": {
+      "status": "published",
+      "title": "2026 年终双响炮：SpaceXSI 发布 1.8T 循环模型 Grok 5，前 xAI 联合创始人 4 人团队推出 50 倍稀疏开源基座 River-1-Base",
+      "updated_at": "2027-01-01T00:04:42.310444Z"
+    },
+    "https://magazine.sebastianraschka.com/p/the-state-of-llms-2026": {
+      "status": "published",
+      "title": "Sebastian Raschka 2026 年度万字长文综述：LLM 架构三大分支、Harness 工程跃迁与 2027 五大预判",
+      "updated_at": "2027-01-01T00:04:42.310444Z"
+    },
+    "https://x.com/Alibaba_Qwen/status/2138470285439598687": {
+      "status": "published",
+      "title": "阿里发布 Qwen-Audio-4 全系列音频模型：全双工 Live 登顶 τ-Voice 2.0，ASR 与英文 TTS 双双夺冠",
+      "updated_at": "2027-01-01T00:04:42.310444Z"
+    },
+    "https://x.com/cognition/status/2138351933870280945": {
+      "status": "published",
+      "title": "Cognition 年终复盘 2026 下半年 Devin 六大进化：从领预算的常驻 Bot 到自带 Mac/GPU 与外部物理设备节点",
+      "updated_at": "2027-01-01T00:04:42.310444Z"
+    },
+    "https://vercel.com/blog/vercels-response-to-the-nsa-guidance-on-post-quantum-cryptography": {
+      "status": "published",
+      "title": "因 AI 数学与密码破译能力演进，NSA 加速推进后量子密码迁移：Vercel 全栈 TLS 与 OIDC 架构落地解析",
+      "updated_at": "2027-01-01T00:04:42.310444Z"
+    },
+    "https://x.com/rasbt/status/2138643560694157364": {
+      "status": "skipped",
+      "title": "Just finished writing “The State of LLMs 2026” (including my 5 predictions for 2027).",
+      "updated_at": "2027-01-01T00:04:42.310444Z"
+    },
+    "https://x.com/Alibaba_Qwen/status/2138573892587516379": {
+      "status": "skipped",
+      "title": "Qwen-Audio-4-Live ranks #5 on the Artificial Analysis Speech to Speech Index and #1 on τ-Voice 2.0. Start a co…",
+      "updated_at": "2027-01-01T00:04:42.310444Z"
+    },
+    "https://x.com/Alibaba_Qwen/status/2138511056800755952": {
+      "status": "skipped",
+      "title": "Qwen-Audio-4-ASR ranks #1 on the AA-WER Index for Speech to Text, with a 1.58% word error rate. Come build wit…",
+      "updated_at": "2027-01-01T00:04:42.310444Z"
+    },
+    "https://x.com/Alibaba_Qwen/status/2138474505819578682": {
+      "status": "skipped",
+      "title": "Qwen-Audio-4-TTS ranks #1 in English on both Speech Arena leaderboards. Thanks @ArtificialAnlys! Now available…",
+      "updated_at": "2027-01-01T00:04:42.310444Z"
+    },
+    "https://x.com/vercel/status/2138453428569362532": {
+      "status": "skipped",
+      "title": "Today the NSA updated post-quantum guidance to accelerate the move off P-256, Ed25519, and old DH/DSA.",
+      "updated_at": "2027-01-01T00:04:42.310444Z"
+    },
+    "https://vercel.com/changelog/kimi-k3-2-flash-now-available-on-audited-zdr-in-ai-gateway": {
+      "status": "skipped",
+      "title": "Kimi K3.2 Flash now available on Audited ZDR in AI Gateway",
+      "updated_at": "2027-01-01T00:04:42.310444Z"
     }
   }
 }

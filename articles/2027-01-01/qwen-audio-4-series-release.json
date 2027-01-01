@@ -1,0 +1,19 @@
+{
+  "id": "qwen-audio-4-series-release",
+  "url": "https://x.com/Alibaba_Qwen/status/2138470285439598687",
+  "source": "Qwen 通义千问 (X.com)",
+  "category": "国内头部模型团队",
+  "published_at": "2026-12-31T03:00:21Z",
+  "fetched_date": "2027-01-01",
+  "original_title": "🎙️ Today we are releasing the Qwen-Audio-4 series, with three specialized models for real-time speech, recognition, and synthesis.",
+  "title_zh": "阿里发布 Qwen-Audio-4 全系列音频模型：全双工 Live 登顶 τ-Voice 2.0，ASR 与英文 TTS 双双夺冠",
+  "language": "en",
+  "why_read": "通义千问团队正式发布 Qwen-Audio-4 系列三款专用音频模型（Live、ASR、TTS）。其中支持“边听边说+并行执行任务”的全双工 Live 模型登顶 τ-Voice 2.0，ASR 以 1.58% 词错误率拿下 AA-WER 榜首，TTS 横扫英文 Speech Arena 双榜第一。",
+  "takeaways": [
+    "**Qwen-Audio-4-Live（原生全双工交互）**：专为实时语音交互与 **Agent 协同**打造，支持同时听与说、对话与任务执行并行；在 τ-Voice 2.0 上以 **89.6%** 拿下 **#1**（前代 76.0%），Artificial Analysis 语音对话指数升至 **#5（88.9 分）**。",
+    "**Qwen-Audio-4-ASR（153 语种多模态识别）**：支持实时说话人分离、视觉上下文增强与可控文本润色；以 **1.58% WER** 登顶非流式语音转文本 AA-WER 榜单 **#1**（险胜 Seed ASR 2.5 的 1.59%，远优于 Qwen3 ASR Flash 的 3.94%），定价低至 **$1.68 / 千分钟**。",
+    "**Qwen-Audio-4-TTS（138 语种可控语音合成）**：支持音色身份与说话风格独立控制；在 Artificial Analysis Speech Arena 两大榜单（Provider Voice 与 Controlled Voice）的**英语榜均排名 #1**，中文普通话排名 #3。",
+    "**实测短板同样透明**：根据第三方评测数据，Live Alpha 版的平均输入音频小时成本涨至 $2.34（前代为 $0.49），且首音频响应延迟（TTFA）为 1.76 秒，在前十名中偏慢，后续仍有工程优化空间。"
+  ],
+  "body_markdown": "2026 年 12 月 31 日，阿里通义千问团队在 X.com 正式发布新一代音频大模型 **[Qwen-Audio-4 系列](https://x.com/Alibaba_Qwen/status/2138470285439598687)**（单条主推获得 4,600+ 点赞与近 40 万浏览），并随后同步了独立评测机构 Artificial Analysis 的三项细分榜单成绩。\n\n此次发布并未采用“大一统单模型”路线，而是针对实时交互、高精度识别与高表现力合成拆分为三款各司其职的专用模型。\n\n![](https://pbs.twimg.com/media/Ha1Yb5fbcAAJR5J.jpg?name=orig)\n\n---\n\n## 一、Qwen-Audio-4-Live：面向 Agent 协同的原生全双工模型\n\n在语音 Agent 场景中，传统的“VAD 断句 → ASR → LLM → TTS”串行管线往往伴随着明显的回合卡顿与打断失效。**Qwen-Audio-4-Live** 主打原生全双工（Full-duplex）能力：\n\n- **边听边说与任务并行**：模型能够同时监听用户输入并输出语音回复，且**语音对话与后台 Agent 任务执行并行推进**，不会因为调用工具而陷入死寂。\n- **第三方评测表现**（基于阿里云 Alpha 版测试，[评测详情](https://x.com/Alibaba_Qwen/status/2138573892587516379)）：\n  - **Artificial Analysis Speech-to-Speech Index**：总分 **88.9**，位列 **#5**（前代 Qwen Audio 3.1 Realtime Flash 为 84.7）；\n  - **τ-Voice 2.0**：准确率从前代的 76.0% 大幅跃升至 **89.6%**，排名 **#1**；\n  - **Speech Agent Arena**：总榜 **#22**，任务成功率达 **93.9%**（位列 **#6**）。\n- **成本与延迟权衡**：Artificial Analysis 同时指出，Live（Alpha）目前每小时输入音频成本为 **$2.34**（高于 3.1 Flash 的 $0.49），且 **Time to First Audio（首音频响应延迟）为 1.76 秒**，在榜单前十名中属于偏慢一档。\n\n---\n\n## 二、Qwen-Audio-4-ASR：1.58% 词错误率登顶 AA-WER\n\n**Qwen-Audio-4-ASR** 面向高精度多模态语音识别，覆盖 **153 种语言**，核心工程特性包括：\n\n- 实时说话人分离（Speaker Diarization）；\n- 结合视觉上下文（Visual Context）辅助歧义消除；\n- 支持对转录文本进行可控后处理润色（Controllable text refinement）。\n\n根据 Artificial Analysis 的独立基准测试（[评测详情](https://x.com/Alibaba_Qwen/status/2138511056800755952)）：\n\n| 评估维度 | Qwen-Audio-4-ASR 表现 | 对比参考 |\n| :--- | :--- | :--- |\n| **AA-WER Index（非流式 STT）** | **#1（1.58% WER）** | Seed ASR 2.5 为 1.59%；Qwen3 ASR Flash 为 3.94% |\n| **细分数据集排名** | AA-AgentTalk **#2**、Earnings22 **#3**、VoxPopuli **#9** | — |\n| **推理速度** | **38× 实时速度** | 在准确率前十的模型中速度偏稳健 |\n| **API 定价** | **$1.68 / 1,000 分钟** | 低于 Seed ASR 2.5（$2.00 / 1,000 分钟） |\n\n---\n\n## 三、Qwen-Audio-4-TTS：英文 Speech Arena 双榜第一\n\n**Qwen-Audio-4-TTS** 支持 **138 种语言**的可控语音生成，重点突破了**音色身份（Voice Identity）与说话风格（Speaking Style）的解耦独立控制**，让开发者可以在保留固定角色音色的前提下自由切换情绪与语调。\n\n在 Artificial Analysis Speech Arena 的盲测对决中（[评测详情](https://x.com/Alibaba_Qwen/status/2138474505819578682)）：\n\n- **Provider Voice（英文）**：排名 **#1**，与 Qwen-Audio-3.1-TTS-Plus 持平；\n- **Controlled Voice（英文）**：排名 **#1**，险胜 MOSS-TTS-2.0-Pro-Preview；\n- **中文普通话**：排名 **#3**，紧随 Seed TTS 3.0 与 MOSS-TTS-2.0-Pro-Preview 之后。\n\n目前，Qwen-Audio-4 全系列已在 [Qwen Cloud 国际站](https://www.qwencloud.com/models/qwen-audio-4-live?region=ap-southeast-1&service-site=international)（Live / ASR / TTS）上线开放调用。"
+}

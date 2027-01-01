@@ -1,0 +1,19 @@
+{
+  "id": "cognition-devin-late-2026-six-capabilities",
+  "url": "https://x.com/cognition/status/2138351933870280945",
+  "source": "Cognition / Devin (X.com)",
+  "category": "Agent Harness 与工程",
+  "published_at": "2026-12-30T19:10:04Z",
+  "fetched_date": "2027-01-01",
+  "original_title": "What changed in the last few months of 2026? Six Devin agent capabilities worth trying before 2027",
+  "title_zh": "Cognition 年终复盘 2026 下半年 Devin 六大进化：从领预算的常驻 Bot 到自带 Mac/GPU 与外部物理设备节点",
+  "language": "en",
+  "why_read": "Cognition 团队在年终长推中集中盘点了 Devin 在 2026 年最后几个月落地的多项关键 Agent Harness 工程能力：拥有独立权限与预算的常驻 Devin Bots、攻防一体的自动化红队 Swarm、自带 Mac VM 与 GPU 的端到端测试闭环，以及把本地电脑和云端沙箱连成网络节点的 Outposts。",
+  "takeaways": [
+    "**Devin Bots（预算制常驻编排体）**：不再是单次对话任务，而是把持续性岗位或可量化目标（Outcome）与预算交给常驻 Bot；它能凭借**独立隔离的凭证与权限**自主拆解工作并拉起子 Agent 团队端到端交付（甚至每周合并上千个 PR）。",
+    "**Devin Red Teaming（自动化安全红队 Swarm）**：把多个攻击型 Agent 指向你拥有的线上应用，模拟外部黑客绘制攻击面、在真实环境中**复现并验证漏洞**，最后直接提修复 PR 并在上线后自动复测。",
+    "**专属 Mac 虚拟机与 GPU 环境**：Devin 如今拥有自带 iOS Simulator / Android Emulator 的 Mac VM（支持通过 Slack 发录屏和 TestFlight 链接）以及面向 Unity/Unreal/Godot 和 Xbox 开发的独立 GPU 环境，能够自己写游戏并亲自上机试玩测试。",
+    "**Private Devin Apps 与 Outposts（混合算力节点）**：除了把 Web 应用直接托管在 Devin 云电脑上，开发者还可以让云端 Devin Bot 通过 **Outposts** 接管你自己的闲置笔记本、GPU 主机、Modal 容器、Vercel Sandbox 甚至扫地机器人。"
+  ],
+  "body_markdown": "2026 年 12 月 30 日，Cognition 团队在 X.com 发布年终总结长线程（8 条连推），集中回顾了 **Devin** 在 2026 年最后几个月发生的架构级跃迁：[“Agent 如今已经能够支配自己的预算、对你的应用展开红队渗透、在专属 GPU 上试玩自己写的游戏……”](https://x.com/cognition/status/2138351933870280945)\n\n从这 6 项新特性中，可以清晰看到前沿 Coding Agent Harness 正在从“云端单机终端沙箱”向“**多机协同、异构环境、常驻自治**”演化。\n\n![](https://pbs.twimg.com/media/Hazv8YnW8AMqKCX.jpg?name=orig)\n\n---\n\n## 1. Devin Bots：带独立凭证与预算的常驻 Agent 团队长\n\n传统的 Coding Agent 往往以“人发一次 Prompt、Agent 改一次代码”的会话为中心；而 **Devin Bots** 允许开发者将一个**长期岗位**或**可衡量的业务结果（Outcome）连同一笔预算**直接交给一个常驻 Bot。\n\n- Bot 拥有**独立划定作用域的凭证与权限（Scoped credentials & permissions）**，避免将人类开发者的全量权限暴露给子任务；\n- 它会自主拆解目标、拉起多个子 Agent 协同推进，从编写底层固件到每周自动合并数千个 PR，全程端到端对结果负责。\n\n---\n\n## 2. 直接接入个人/团队现有的 ChatGPT 订阅额度\n\n开发者现在可以直接用现有的个人 **ChatGPT Go / Plus / Pro** 或团队版 **ChatGPT Business** 账号登录 Devin Cloud、Devin Desktop 与 Devin CLI。\n\nDevin 内部调用 OpenAI 模型的消耗将直接从你的既有 ChatGPT 配额中扣除，同时所有付费方案还可免费使用 **SWE-2.1** 与 **SWE-2.1 Cyber** 模型 tokens。\n\n---\n\n## 3. Devin Red Teaming：真枪实弹的自动化安全红队\n\n将 Devin 指向你拥有控制权的应用，**Devin Security** 会派出一个 Agent Swarm 像外部攻击者一样展开渗透：\n\n1. 自动测绘整个应用的暴露攻击面；\n2. 在真实运行的应用上**坐实并验证（Prove）**每一个漏洞（避免纯静态扫描的大量误报）；\n3. 自动发起修复 PR，并在补丁合入部署后再次执行回归复测。\n\nCognition 表示目前已为防御方提供超 1 亿美元额度的免费扫描资源。\n\n---\n\n## 4. 在 Devin 专属 Mac 虚拟机上开发并真机模拟 iOS 应用\n\n针对长期痛点“Linux 云容器无法编译测试苹果生态”，Devin 正式配备了**独立的 Mac VM**。\n\n开发者只需给出产品想法或需求，Devin 就能在 Mac VM 内完成构建、启动 **iOS Simulator 与 Android Emulator** 逐屏点击测试全流程，随后通过 Slack 发回操作录屏，并直接生成可安装的 **TestFlight** 测试链接。\n\n---\n\n## 5. 自带 GPU 的游戏开发与自动试玩（Playtest）\n\nDevin 如今已能在配备独立 GPU 的环境中运行 **Unity、Unreal Engine、Godot** 以及全新推出的 Xbox 开发插件。你可以把一个游戏创意丢给它，让它在云端 GPU 上完成建模编程，并由 Agent 自己启动游戏画面进行实时试玩验证与迭代。\n\n---\n\n## 6. Private Devin Apps 与 Outposts：打通云端与任意自有设备\n\n最后两项基础设施能力进一步拓宽了 Agent 的执行边界：\n\n- **Private Devin Apps**：直接将交互式 Web 应用托管在 Devin 的云端计算机上，即可在团队内生成可分享访问的私有应用；\n- **Outposts（前哨节点）**：允许驻留在云端的 Devin Bot 安全接管并操控**你自己拥有的任意机器**——无论是闲置笔记本、本地 GPU 工作站、Modal 容器、Vercel Sandbox，甚至是家里的扫地机器人，只需让 Bot 部署一个 Outpost 即可纳管。"
+}
