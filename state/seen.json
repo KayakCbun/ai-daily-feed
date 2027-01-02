@@ -629,6 +629,26 @@
       "status": "skipped",
       "title": "Kimi K3.2 Flash now available on Audited ZDR in AI Gateway",
       "updated_at": "2027-01-01T00:04:42.310444Z"
+    },
+    "https://x.com/AnthropicAI/status/2138823724597948788": {
+      "status": "published",
+      "title": "Anthropic CTO 就 Claude 两起反欺诈隐私事件公开致歉：披露端侧指纹测试与 Sift 标题数据误传详情",
+      "updated_at": "2027-01-02T00:03:27.775965Z"
+    },
+    "https://x.com/simonw/status/2138870207028543833": {
+      "status": "skipped",
+      "title": "I have found the true purpose for 3D printers: printing accessories for your New Year's Eve #lemonpigs",
+      "updated_at": "2027-01-02T00:03:27.775965Z"
+    },
+    "https://simonwillison.net/2027/Jan/1/ben-collins": {
+      "status": "skipped",
+      "title": "Quoting Ben Collins",
+      "updated_at": "2027-01-02T00:03:27.775965Z"
+    },
+    "https://vercel.com/changelog/river-1-base-now-available-on-ai-gateway": {
+      "status": "skipped",
+      "title": "River-1-Base now available on AI Gateway",
+      "updated_at": "2027-01-02T00:03:27.775965Z"
     }
   }
 }
